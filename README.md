@@ -180,7 +180,11 @@ ASR_MODEL=qwen3-asr-flash
 - [原型说明](docs/03_原型说明.md)
 - [代码说明](docs/04_代码说明_README.md)
 - [部署说明](docs/06_部署说明.md)
+- [操作手册（Word）](docs/09_操作手册_智在记录.docx)
+- [操作手册（PDF）](docs/09_操作手册_智在记录.pdf)
+- [操作手册（Markdown）](docs/09_操作手册.md)
 - [经验复盘](docs/08_经验复盘.md)
+- [经验复盘（Word）](docs/08_经验复盘_智在记录.docx)
 
 ## 说明
 
