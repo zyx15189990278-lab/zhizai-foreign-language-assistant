@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Secrets / local config
+.env
+.env.*
+*.local
+*.secret
+
+# Local data / logs
+*.log
+*.sqlite
+*.db
+_*.html
+_*.js
+_*.png
+_*.jpg
+_mock_ai_capture.txt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Build / delivery artifacts
+交付材料/
+发布/
+发布_公开版/
+*.zip
+*.mp4
+*.mov
+*.avi
+
+# Test / temp
+_chromeprofile*/
+_shot*/
+_newshots/

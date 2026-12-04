@@ -1,0 +1,3701 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>智在记录｜外语课堂学习助手</title>
+<style>
+:root{--blue:#2463eb;--blue-dark:#1d4fd7;--ink:#172033;--muted:#718096;--line:#e6eaf0;--bg:#f5f7fb;--orange:#f28b24;--green:#169b62;--red:#e5484d;--card:#fff;--radius:14px;--shadow:0 4px 16px #24334a0d}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);font:14px/1.6 "Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{font-family:inherit}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4,p{margin-top:0}
+header{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:20}
+.brand{font-size:19px;font-weight:800;display:flex;align-items:center;gap:10px;min-width:0}
+.brand .logo{background:linear-gradient(135deg,#2563eb,#60a5fa);color:#fff;border-radius:12px;padding:7px 10px;flex:none;box-shadow:0 4px 12px #2463eb40}
+.brandtext{display:flex;align-items:baseline;gap:9px;min-width:0}
+.brandtext small{color:var(--muted);font-weight:400;font-size:12px;white-space:nowrap}
+.topactions{display:flex;align-items:center;gap:10px}
+.iconbtn{border:1px solid var(--line);background:#fff;width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:17px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.iconbtn:hover{background:#f3f6fb}
+.layout{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:calc(100vh - 64px)}
+nav{background:#fff;border-right:1px solid var(--line);padding:16px 12px 28px;position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto}
+.navlabel{font-size:11px;color:#9aa4b2;padding:12px 10px 6px;letter-spacing:.06em}
+.navbtn{width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:9px;margin:2px 0;cursor:pointer;color:#526078;font-size:14px;display:flex;align-items:center;gap:9px;transition:background .15s,color .15s}
+.navbtn .num{opacity:.65;width:18px;text-align:center;flex:none}
+.navbtn.active,.navbtn:hover{background:#edf3ff;color:var(--blue);font-weight:700}
+.navbtn .badge{margin-left:auto;background:#fff0e0;color:#b45309;border-radius:99px;font-size:11px;padding:1px 7px;font-weight:700}
+.navfoot{margin-top:18px;border-top:1px solid var(--line);padding:14px 10px 0;font-size:11px;color:#98a2b3;line-height:1.7}
+main{padding:24px;max-width:1480px;width:100%;margin:0 auto;min-width:0}
+.page{display:none;padding-bottom:40px}
+.page.active{display:block}
+.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.heading h1{font-size:24px;margin:0 0 5px;letter-spacing:-.01em}
+.heading .sub{color:var(--muted)}
+.muted{color:var(--muted)}
+.mini{font-size:12px;color:var(--muted)}
+.mt{margin-top:16px}.mb{margin-top:10px}
+.center{text-align:center}
+.grid{display:grid;gap:16px;min-width:0}
+.g2{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);min-width:0}
+.card h3{margin:0 0 14px;font-size:16px}
+.card h4{font-size:14px;margin:16px 0 8px}
+.stat{font-size:28px;font-weight:800;line-height:1.2;letter-spacing:-.02em}
+.statlabel{font-size:12px;color:var(--muted);margin-top:2px}
+.statcard{display:flex;flex-direction:column;gap:2px}
+.btn{border:0;border-radius:9px;padding:9px 14px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.2;transition:filter .15s,transform .05s;white-space:nowrap}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(1px)}
+.btn.secondary{background:#eef2f7;color:#344054}
+.btn.secondary:hover{background:#e4eaf2}
+.btn.orange{background:var(--orange)}
+.btn.green{background:var(--green)}
+.btn.danger{background:#fee2e2;color:#b42318}
+.btn.sm{padding:6px 10px;font-size:12px;border-radius:8px}
+.btn.tiny{padding:4px 8px;font-size:11px;border-radius:7px;background:#f2f5fa;color:#526078;font-weight:600}
+.btn.tiny:hover{background:#e8eef8;color:var(--blue)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.linkbtn{border:0;background:none;color:var(--blue);cursor:pointer;padding:0;font-size:12px;font-weight:600}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:5px;margin:10px 0}
+.field label{font-size:12px;color:#657187}
+.field input,.field select,.field textarea{border:1px solid #dce2ea;border-radius:8px;padding:9px 10px;font:inherit;background:#fff;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #cfe0ff;border-color:#9dbcf7}
+.field input.readonly{background:#f6f8fb;color:#5b6b82;cursor:default}
+.field input.readonly:focus{outline:none;border-color:#dce2ea}
+.field textarea{resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;background:#edf3ff;color:#2458c5;font-size:12px;white-space:nowrap}
+.pill.green{background:#e8f7ef;color:#13834f}
+.pill.orange{background:#fff2df;color:#b96a0b}
+.pill.red{background:#feecec;color:#b42318}
+.pill.gray{background:#f1f3f6;color:#667085}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{background:#f3f6fb;border:1px solid #e4eaf3;color:#4a5a72;border-radius:99px;padding:3px 9px;font-size:12px}
+.transcript{height:400px;overflow:auto;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:10px 12px;scroll-behavior:smooth}
+.line{padding:11px 10px;border-bottom:1px solid #edf0f4;border-radius:8px}
+.line:last-child{border-bottom:0}
+.line:hover{background:#f6f9ff}
+.line.flagged{background:#fffbef}
+.line-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.speaker{font-weight:800;color:#2458c5;font-size:13px}
+.time{color:#98a2b3;font-size:11px;font-variant-numeric:tabular-nums}
+.orig{margin-top:5px;font-size:14px;line-height:1.7;word-break:break-word}
+.translation{color:#667085;margin-top:5px;word-break:break-word;font-size:13px}
+.line-actions{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px;opacity:.35;transition:opacity .15s}
+.line:hover .line-actions,.line.flagged .line-actions{opacity:1}
+.w{color:inherit;border-bottom:1px dotted #e3c9a6;cursor:pointer}
+.w:hover{color:#b45309;background:#fff3dc;border-bottom-color:#d97706}
+.interim{min-height:24px;color:#2458c5;font-size:13px;padding:2px 4px 6px;word-break:break-word}
+.recordbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--red);display:inline-block;margin-right:6px;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.meter{height:6px;background:#edf0f4;border-radius:99px;overflow:hidden;margin:12px 0 6px}
+.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#eab308,#f97316);transition:width .08s linear}
+.notice{background:#fff7e8;border:1px solid #ffe2ae;color:#89530a;padding:10px 12px;border-radius:9px;font-size:12px;margin:12px 0;line-height:1.65}
+.notice.blue{background:#eef4ff;border-color:#d6e4ff;color:#2458c5}
+.notice.gray{background:#f7f8fa;border-color:#e6e9ef;color:#667085}
+.notice.green{background:#e8f7ef;border-color:#c9edd8;color:#116b45}
+.empty{padding:28px 16px;text-align:center;color:#98a2b3;font-size:13px}
+.listitem{padding:11px 0;border-bottom:1px solid #edf0f4}
+.listitem:last-child{border-bottom:0}
+.dict-item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fbfcfe}
+.dict-item summary{cursor:pointer;font-weight:700;line-height:1.8}
+.dict-item summary .mini{font-weight:400}
+.dict-item .chips{max-height:190px;overflow:auto;margin-top:6px}
+.listitem .title{font-weight:700}
+.progress{height:8px;background:#edf0f4;border-radius:20px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #edf0f4;font-size:13px;vertical-align:middle}
+th{color:#758195;background:#fafbfc;font-weight:600;white-space:nowrap}
+tr:hover td{background:#fbfdff}
+.table-wrap{overflow:auto}
+.tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tab{border:0;background:none;padding:9px 4px;cursor:pointer;color:#657187}
+.tab.active{color:var(--blue);border-bottom:2px solid var(--blue);font-weight:700}
+.drop{display:block;width:100%;border:1.5px dashed #b9c6d8;border-radius:10px;padding:24px 18px;text-align:center;background:#fafcff;cursor:pointer;transition:background .15s,border-color .15s}
+.drop:hover,.drop.over{background:#eef4ff;border-color:#7ba4f5}
+.drop .big{font-size:26px;color:#8aa4c8;line-height:1}
+.drop p{margin:8px 0 2px;font-weight:600}
+.weekbars{display:flex;align-items:flex-end;gap:10px;height:132px;padding-top:6px}
+.weekbar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;min-width:0}
+.weekbar i{display:block;width:100%;max-width:38px;background:linear-gradient(180deg,#5b8def,#2463eb);border-radius:7px 7px 3px 3px;min-height:4px;transition:height .3s}
+.weekbar b{font-size:11px;font-weight:500;color:#98a2b3}
+.weekbar span{font-size:10px;color:#b0b8c4}
+.modal{position:fixed;inset:0;background:#10182866;display:none;align-items:flex-start;justify-content:center;z-index:50;padding:6vh 14px;overflow:auto}
+.modal.show{display:flex}
+.modalbox{background:#fff;border-radius:16px;padding:22px;width:min(560px,94vw);box-shadow:0 24px 80px #10182840;animation:pop .16s ease-out}
+.modalbox.wide{width:min(760px,94vw)}
+.modalbox h3{margin:0 0 14px}
+@keyframes pop{from{transform:translateY(8px);opacity:.7}to{transform:none;opacity:1}}
+.toasts{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;flex-direction:column;gap:8px;max-width:min(380px,90vw)}
+.toast{background:#1f2a3d;color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;box-shadow:0 8px 24px #10182840;animation:pop .16s ease-out;line-height:1.5}
+.toast.ok{background:#116b45}.toast.warn{background:#8a4b08}.toast.error{background:#a3231d}
+.summary-overview{font-size:14px;line-height:1.8;background:#f8faff;border-left:3px solid var(--blue);padding:10px 12px;border-radius:0 8px 8px 0;margin:10px 0 14px}
+.section{margin-top:14px}
+.section h4{display:flex;align-items:center;gap:7px;font-size:13px;color:#2458c5;margin:0 0 7px}
+.section ul{margin:0;padding-left:18px}
+.section li{margin:4px 0;line-height:1.7}
+.qa-log{max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px;padding-right:4px}
+.qa{border-radius:10px;padding:8px 11px;font-size:13px;line-height:1.65;max-width:92%}
+.qa.user{align-self:flex-end;background:#eaf1ff;color:#1d3f8f}
+.qa.ai{align-self:flex-start;background:#f5f7fa;color:#344054;white-space:pre-wrap}
+.quiz-item{padding:12px 0;border-bottom:1px solid #edf0f4}
+.quiz-item:last-child{border-bottom:0}
+.quiz-input,.quiz-item textarea{border:1px solid #dce2ea;border-radius:8px;padding:7px 9px;width:100%;margin:8px 0}
+.quiz-input.ok{border-color:#16a34a;background:#f0fdf5}
+.quiz-input.bad{border-color:#e5484d;background:#fff5f5}
+details summary{cursor:pointer;color:var(--blue);font-size:12px}
+.review-word{font-size:34px;font-weight:800;text-align:center;margin:22px 0 4px;word-break:break-word}
+.review-meta{text-align:center;color:var(--muted);font-size:13px}
+.review-answer{background:#f8faff;border:1px solid #e0eaff;border-radius:10px;padding:14px;margin:16px 0;text-align:center;font-size:16px;white-space:pre-line}
+.meaning{white-space:pre-line}
+.review-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.review-actions .btn{padding:10px 6px;font-size:12px}
+.diff{line-height:2;font-size:14px;word-break:break-word}
+.diff del{color:#b42318;background:#feecec;text-decoration:none;border-radius:4px;padding:0 3px}
+.diff ins{color:#116b45;background:#e8f7ef;text-decoration:none;border-radius:4px;padding:0 3px}
+.score{font-size:30px;font-weight:800}
+.score.good{color:var(--green)}.score.mid{color:#b45309}.score.bad{color:var(--red)}
+.timeline{display:flex;flex-direction:column;gap:2px}
+.step{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px dashed #edf0f4}
+.step:last-child{border:0}
+.step .no{width:22px;height:22px;border-radius:50%;background:#eef2f8;color:#667085;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;margin-top:2px}
+.step.done .no{background:#e8f7ef;color:#116b45}
+.step .grow{flex:1;min-width:0}
+.settingrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #f0f2f6}
+.settingrow:last-child{border:0}
+.switch{position:relative;display:inline-block;width:42px;height:24px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.switch i{position:absolute;inset:0;background:#cbd3df;border-radius:99px;transition:.18s;cursor:pointer}
+.switch i:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.18s}
+.switch input:checked+i{background:var(--blue)}
+.switch input:checked+i:before{transform:translateX(18px)}
+.audio-note{font-size:11px;color:#98a2b3;margin-top:6px}
+.ocrtext{white-space:pre-wrap;max-height:50vh;overflow:auto;background:#f8fafc;padding:12px;border-radius:8px;font-size:13px;line-height:1.9;word-break:break-word}
+@media(max-width:1050px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){
+ .layout{grid-template-columns:1fr}
+ nav{position:static;height:auto;display:flex;overflow:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line);gap:4px}
+ .navlabel,.navfoot{display:none}
+ .navbtn{white-space:nowrap;width:auto;padding:8px 11px}
+ .navbtn .badge{margin-left:2px}
+ .g2,.g3,.g4{grid-template-columns:1fr}
+ main{padding:14px}
+ header{padding:0 12px}
+ .brandtext small,.hide-sm{display:none}
+ .two,.three{grid-template-columns:1fr}
+ .transcript{height:340px}
+ .heading h1{font-size:21px}
+ .heading .actions{width:100%;max-width:100%}
+ .heading .actions select{flex:1;min-width:0;max-width:100%!important}
+ .heading .actions .btn{flex:none}
+ .heading>div{min-width:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">知</span><div class="brandtext"><b>智在记录</b><small>外语课堂学习助手</small></div></div>
+  <div class="topactions">
+    <span class="pill" id="servicePill" title="AI 与云端转写由后端提供，页面不保存 Key">未连接后端</span>
+    <span class="mini hide-sm">数据保存在当前浏览器</span>
+    <button class="iconbtn" data-act="goto" data-page="settings" title="设置" aria-label="设置">⚙</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav>
+  <div class="navlabel">学习工作台</div>
+  <button class="navbtn active" data-page="dashboard"><span class="num">▦</span>学习概览</button>
+  <button class="navbtn" data-page="classroom"><span class="num">◉</span>课堂实时记录</button>
+  <button class="navbtn" data-page="vocab"><span class="num">▤</span>我的生词本<span class="badge" id="navDue" hidden></span></button>
+  <button class="navbtn" data-page="materials"><span class="num">▧</span>课件与词库</button>
+  <button class="navbtn" data-page="review"><span class="num">✦</span>AI 课后复盘</button>
+  <button class="navbtn" data-page="practice"><span class="num">♫</span>听力与口语</button>
+  <button class="navbtn" data-page="archive"><span class="num">▣</span>课程归档</button>
+  <div class="navlabel">设置</div>
+  <button class="navbtn" data-page="settings"><span class="num">⚙</span>服务与数据</button>
+  <div class="navfoot">
+    单文件前端：数据保存在本机浏览器，不上传云端。<br>
+    实时识别由浏览器提供；AI 与云端转写由后端提供，页面不保存 Key。
+  </div>
+</nav>
+
+<main>
+<!-- 学习概览 -->
+<section id="page-dashboard" class="page active">
+  <div class="heading">
+    <div><h1><span id="greeting">早上好</span>，开始今天的语言学习</h1><div class="sub">把每一堂外语课，变成可复习、可积累的学习资料。</div></div>
+    <div class="actions">
+      <button class="btn" data-act="goto" data-page="classroom">＋ 开始新课程</button>
+      <button class="btn secondary" data-act="goto" data-page="settings">打开设置</button>
+    </div>
+  </div>
+  <div id="setupBanner"></div>
+  <div class="grid g4">
+    <div class="card statcard"><div class="stat" id="statSessions">0</div><div class="statlabel">累计课程</div></div>
+    <div class="card statcard"><div class="stat" id="statWords">0</div><div class="statlabel">已积累生词</div></div>
+    <div class="card statcard"><div class="stat" id="statDue">0</div><div class="statlabel">今日待复习</div></div>
+    <div class="card statcard"><div class="stat" id="statMinutes">0</div><div class="statlabel">课堂录音分钟</div></div>
+  </div>
+  <div class="grid g2 mt">
+    <div class="card"><h3>最近课程</h3><div id="recentSessions"></div></div>
+    <div class="card"><h3>本周学习</h3><div id="weekChart"></div><div class="mini" style="margin-top:6px">按每天录入的课堂句数统计</div></div>
+  </div>
+  <div class="grid g2 mt">
+    <div class="card"><h3>学习路径</h3><div class="timeline" id="pathList"></div></div>
+    <div class="card"><h3>快速开始</h3>
+      <div class="listitem"><div class="title">① 演示一节课</div><div class="mini">一键载入外教课堂样例，体验双语文稿、生词与复盘。</div><div class="actions mt"><button class="btn sm" data-act="demo">载入演示课堂</button></div></div>
+      <div class="listitem"><div class="title">② 复习生词</div><div class="mini">按间隔重复记忆，忘记的单词会更快回到复习队列。</div><div class="actions mt"><button class="btn sm secondary" data-act="start-review">开始复习</button></div></div>
+      <div class="listitem"><div class="title">③ 精听跟读</div><div class="mini">逐句循环播放并朗读，系统给出文本匹配度反馈。</div><div class="actions mt"><button class="btn sm secondary" data-act="goto" data-page="practice">进入训练</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 课堂实时记录 -->
+<section id="page-classroom" class="page">
+  <div class="heading">
+    <div><h1>课堂实时记录</h1><div class="sub">选择授课语言，开启录音，实时查看原文与中文翻译。</div></div>
+    <div class="actions"><button class="btn secondary sm" data-act="go-back">← 返回</button><span class="pill orange">录音前请取得课堂参与者授权</span></div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>课程设置</h3>
+      <div class="two">
+        <div class="field"><label for="courseName">课程名称</label><input id="courseName" value="Academic English Lecture" placeholder="例如：学术英语讲座"></div>
+        <div class="field"><label for="courseType">课程分类</label><select id="courseType"><option>外教课程</option><option>口语课</option><option>文学课</option><option>海外专业课</option><option>听力课</option></select></div>
+        <div class="field"><label for="language">识别语种</label><select id="language"><option value="en-US">英语 English</option><option value="ja-JP">日语 日本語</option><option value="ko-KR">韩语 한국어</option><option value="fr-FR">法语 Français</option><option value="de-DE">德语 Deutsch</option></select></div>
+        <div class="field"><label for="targetLang">输出翻译</label><select id="targetLang"><option value="zh-CN">简体中文</option><option value="en">English</option></select></div>
+      </div>
+      <div class="field">
+        <label for="classroomSession">查看历史课程（切换双语文稿）</label>
+        <select id="classroomSession"></select>
+        <div class="mini">载入演示或开始新课后，可在这里切回之前的课堂。</div>
+      </div>
+      <div class="recordbar">
+        <button class="btn green" id="startBtn" data-act="start-record">● 开始录音/转写</button>
+        <button class="btn danger" id="stopBtn" data-act="stop-record" disabled>■ 结束并归档</button>
+        <span class="mini" id="recordTimer">00:00</span>
+      </div>
+      <div class="meter"><span id="levelBar"></span></div>
+      <div class="row between">
+        <span class="mini" id="recordState">尚未开始</span>
+        <span class="mini" id="liveStatus">等待输入</span>
+      </div>
+      <div class="mini" id="asrHint" style="margin-top:6px"></div>
+      <div class="notice" id="recNotice">浏览器实时识别依赖 Web Speech API（推荐 Chrome / Edge），需要联网并允许麦克风。网络受限时会自动降级为“只录音”，可在文稿区手动补录；如另有转写服务，可在设置中填写地址。</div>
+      <div class="field"><label for="manualText">手动补录 / 粘贴课堂原文</label><textarea id="manualText" rows="3" placeholder="输入外教说的句子，例如：The central argument of this paper is..."></textarea></div>
+      <div class="actions">
+        <button class="btn secondary" data-act="add-manual">添加到课堂文稿</button>
+        <button class="btn secondary" data-act="import-audio">导入音频 / 视频转写</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row between"><h3 style="margin:0">课堂文稿 · 双语对照</h3><span class="mini" id="lineCount">共 0 句</span></div>
+      <div class="interim" id="interim" aria-live="polite"></div>
+      <div class="transcript" id="transcript"><div class="empty">开始录音或添加演示文本，课堂内容将在这里显示。<br><br><button class="btn secondary sm" data-act="demo">载入演示课堂内容</button></div></div>
+      <div class="actions mt">
+        <button class="btn secondary sm" data-act="demo">载入演示课堂</button>
+        <button class="btn secondary sm" data-act="export-transcript" data-mode="bilingual">导出双语文稿</button>
+        <button class="btn secondary sm" data-act="retranslate-all">重译全部</button>
+        <button class="btn secondary sm" data-act="retranscribe">重新转写录音</button>
+      </div>
+      <div class="mini" style="margin-top:8px">提示：点击文稿中的外文单词可查询释义并加入生词本；带时间戳的句子可直接跳转录音位置。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 生词本 -->
+<section id="page-vocab" class="page">
+  <div class="heading">
+    <div><h1>我的生词本</h1><div class="sub">收集课堂难词、释义、音标、词性与原文例句，按记忆曲线复习。</div></div>
+    <div class="actions">
+      <button class="btn secondary" data-act="start-review">开始复习</button>
+      <button class="btn" data-act="add-word">＋ 手动添加生词</button>
+    </div>
+  </div>
+  <div class="grid g3">
+    <div class="card statcard"><div class="stat" id="vocabTotal">0</div><div class="statlabel">生词总数</div></div>
+    <div class="card statcard"><div class="stat" id="vocabDue">0</div><div class="statlabel">待复习</div></div>
+    <div class="card statcard"><div class="stat" id="vocabMastered">0</div><div class="statlabel">已掌握（等级 ≥ 4）</div></div>
+  </div>
+  <div class="card mt">
+    <div class="row">
+      <input id="vocabSearch" placeholder="搜索单词、释义或例句" aria-label="搜索生词" style="padding:9px 10px;border:1px solid var(--line);border-radius:8px;flex:1;min-width:180px">
+      <select id="vocabFilter" style="padding:9px;border:1px solid var(--line);border-radius:8px">
+        <option value="all">全部生词</option>
+        <option value="due">待复习</option>
+        <option value="mastered">已掌握</option>
+      </select>
+      <button class="btn secondary" data-act="export-words">导出生词 CSV</button>
+    </div>
+    <div id="vocabList"></div>
+  </div>
+</section>
+
+<!-- 课件与词库 -->
+<section id="page-materials" class="page">
+  <div class="heading">
+    <div><h1>课件与自定义词库</h1><div class="sub">把课堂课件、讲义与录音笔记绑定，导入专业术语提高识别与查询准确率。</div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>课件导入</h3>
+      <label class="drop" id="dropzone" for="materialFile">
+        <div class="big">▧</div>
+        <p>点击选择，或把图片 / PDF / PPT 拖到这里</p>
+        <div class="mini">图片可自动 OCR 提取文字；其他格式先记录关联信息</div>
+        <input type="file" id="materialFile" multiple accept="image/*,.pdf,.pptx,.docx,.txt,.md,.csv,.ppt,.doc" hidden>
+      </label>
+      <div id="fileList"></div>
+      <div class="notice gray">图片自动 OCR；PDF / PPTX / DOCX 会自动提取文字并支持点击查词。旧版 .ppt/.doc、扫描版 PDF 可截图 OCR，或点“粘贴文字”手动补充。首次解析需联网加载识别/解析库。</div>
+    </div>
+    <div class="card">
+      <h3>自定义专业词库</h3>
+      <div class="field"><label for="dictName">词库名称</label><input id="dictName" value="Linguistics - 语言学"></div>
+      <div class="field"><label for="dictWords">词汇（每行一个，可用“词汇,释义”）</label><textarea id="dictWords" rows="6" placeholder="phonetics,语音学&#10;morpheme,语素&#10;syntax,句法"></textarea></div>
+      <div class="actions"><button class="btn" data-act="dict-import">导入词库</button><span class="mini" id="dictStats"></span></div>
+      <div id="dictList"></div>
+      <div class="notice gray">词库会参与生词释义查询，并作为专业术语提示；语音识别的热词能力取决于所用识别引擎。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 课后复盘 -->
+<section id="page-review" class="page">
+  <div class="heading">
+    <div><h1>AI 课后复盘</h1><div class="sub">自动整理课堂知识点、对话例句、文化拓展、作业与生词表。</div></div>
+    <div class="actions">
+      <select id="reviewSession" aria-label="选择复盘课程" style="padding:9px;border:1px solid var(--line);border-radius:8px;max-width:260px"></select>
+      <button class="btn" data-act="generate-summary">✦ 生成课堂总结</button>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>课堂提纲</h3><div id="summaryContent"></div></div>
+    <div class="card">
+      <h3>本节课生词</h3>
+      <div id="reviewWords"></div>
+      <div class="actions mt">
+        <button class="btn secondary sm" data-act="export-transcript" data-mode="original">导出纯外文</button>
+        <button class="btn secondary sm" data-act="export-transcript" data-mode="translation">导出纯中文</button>
+        <button class="btn secondary sm" data-act="export-transcript" data-mode="bilingual">导出双语</button>
+        <button class="btn secondary sm" data-act="export-session">更多格式</button>
+      </div>
+    </div>
+  </div>
+  <div class="grid g2 mt">
+    <div class="card"><h3>随堂自测</h3><div class="row between"><span class="mini">根据本节课文稿自动出题</span><button class="btn sm secondary" data-act="generate-quiz">生成自测题</button></div><div id="quizContent" class="mt"></div></div>
+    <div class="card"><h3>向 AI 提问</h3><div class="qa-log" id="qaLog"></div><div class="row"><input id="qaInput" placeholder="例如：老师布置了什么作业？" style="flex:1;padding:9px 10px;border:1px solid var(--line);border-radius:8px"><button class="btn" data-act="ask-qa">提问</button></div><div class="mini" style="margin-top:8px">未连接 AI 服务时，会用关键词在文稿中检索并给出原文片段。</div></div>
+  </div>
+</section>
+
+<!-- 听力口语 -->
+<section id="page-practice" class="page">
+  <div class="heading">
+    <div><h1>听力与口语训练</h1><div class="sub">逐句循环精听，朗读课堂原句并查看文本匹配度反馈。</div></div>
+    <select id="practiceSession" aria-label="选择训练课程" style="padding:9px;border:1px solid var(--line);border-radius:8px;max-width:260px"></select>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>逐句精听</h3><div id="listenList" style="max-height:520px;overflow:auto"></div></div>
+    <div class="card">
+      <h3>口语跟读</h3>
+      <div class="field"><label for="practiceSentence">选择练习句子</label><select id="practiceSentence"></select></div>
+      <div class="field"><label for="ttsRate">播放速度：<span id="rateLabel">1.00×</span></label><input type="range" id="ttsRate" min="0.5" max="1.5" step="0.05" value="1"></div>
+      <div class="actions">
+        <button class="btn" data-act="speak">▶ 播放示范</button>
+        <button class="btn orange" data-act="pron-start">🎙 开始跟读</button>
+        <button class="btn secondary" data-act="loop-sentence">⟳ 循环两遍</button>
+      </div>
+      <div id="pronResult" class="notice gray">点击“开始跟读”，用课堂原句朗读，系统会给出文本匹配度与差异标注。正式发音评分需接入专业语音评测 API。</div>
+      <div class="notice blue">有课堂录音时，播放与循环会优先使用原声片段；没有录音则使用浏览器语音合成示范。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 归档 -->
+<section id="page-archive" class="page">
+  <div class="heading">
+    <div><h1>课程归档</h1><div class="sub">按课程类型整理课堂记录，支持导出与本地备份。</div></div>
+    <div class="actions">
+      <button class="btn secondary" data-act="backup">下载数据备份</button>
+      <button class="btn secondary" data-act="restore">导入备份</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row">
+      <input id="archiveSearch" placeholder="搜索课程名称或文稿内容" aria-label="搜索课程" style="flex:1;min-width:180px;padding:9px 10px;border:1px solid var(--line);border-radius:8px">
+      <select id="archiveFilter" style="padding:9px;border:1px solid var(--line);border-radius:8px"><option value="all">全部类型</option></select>
+      <span class="mini" id="archiveCount"></span>
+    </div>
+    <div class="table-wrap" id="archiveList"></div>
+  </div>
+</section>
+
+<!-- 设置 -->
+<section id="page-settings" class="page">
+  <div class="heading">
+    <div><h1>服务与数据</h1><div class="sub">配置识别与翻译，管理本机数据；AI 和云端转写由后端提供，页面不保存 Key。</div></div>
+    <div class="actions"><button class="btn secondary" data-act="test-service">测试服务连接</button></div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>识别与翻译</h3>
+      <div class="field"><label for="asrMode">实时识别方式</label><select id="asrMode"><option value="auto">自动（浏览器实时识别）</option><option value="browser">仅浏览器实时识别</option><option value="server">仅录音 + 后端转写</option><option value="off">关闭实时识别（只录音）</option></select></div>
+      <div class="field"><label for="translateMode">翻译方式</label><select id="translateMode"><option value="auto">自动（免费在线翻译，失败再用后端 AI）</option><option value="mymemory">免费在线翻译（MyMemory）</option><option value="google">免费在线翻译（Google 接口，可能不可用）</option><option value="llm">AI 翻译（由后端提供）</option><option value="off">关闭自动翻译</option></select></div>
+      <div class="settingrow"><div><b>自动翻译新句子</b><div class="mini">关闭后仍可单句点击“重试翻译”</div></div><label class="switch"><input type="checkbox" id="autoTranslate"><i></i></label></div>
+      <div class="settingrow"><div><b>图片课件自动 OCR</b><div class="mini">首次使用需联网加载识别引擎</div></div><label class="switch"><input type="checkbox" id="ocrToggle"><i></i></label></div>
+      <div class="field"><label for="apiBase">后端服务地址（可选）</label><input id="apiBase" placeholder="留空 = 当前站点；文件打开时默认 http://127.0.0.1:8765"></div>
+      <div class="mini">AI 总结、AI 问答、AI 翻译和云端文件转写都由后端提供，页面不保存任何 API Key。启动“启动.bat”后会自动连接。</div>
+      <div class="notice blue" id="backendNotice">AI 与云端转写：等待后端连接。未连接时使用规则模板、浏览器实时识别或手动补录。</div>
+      <div id="serviceDetail" class="notice gray">尚未检测后端服务。</div>
+    </div>
+    <div class="card" hidden>
+      <h3 style="display:flex;align-items:center;justify-content:space-between;gap:8px">云端文件转写<span class="pill gray" id="cloudAsrState">未配置</span></h3>
+      <p class="mini">用于“导入音频 / 视频转写”。支持阿里云百炼 <b>qwen3-asr-flash</b>（OpenAI 兼容），单文件不超过 5 分钟、Base64 后不超过 10MB。</p>
+      <div class="field"><label for="asrApiBase">接口地址</label><input id="asrApiBase" class="readonly" readonly value="https://dashscope.aliyuncs.com/compatible-mode/v1"></div>
+      <div class="two">
+        <div class="field"><label for="asrModel">模型名称</label><input id="asrModel" class="readonly" readonly value="qwen3-asr-flash"></div>
+        <div class="field"><label for="asrKey">API Key</label><input id="asrKey" type="password" class="readonly" readonly placeholder="由后端提供"></div>
+      </div>
+      <div class="field"><label for="asrProxy">代理地址（可选，跨域或隐藏 Key 用）</label><input id="asrProxy" class="readonly" readonly placeholder="https://你的代理地址"></div>
+      <div class="actions" id="cloudAsrEditActions">
+        <button class="btn sm" data-act="edit-cloud-asr">编辑</button>
+        <button class="btn secondary sm" data-act="test-cloud-asr">测试云端转写</button>
+        <button class="btn secondary sm" data-act="export-share">下载分享版 HTML</button>
+        <span class="mini">Key 仅保存在本机浏览器</span>
+      </div>
+      <div class="actions" id="cloudAsrSaveActions" hidden>
+        <button class="btn green sm" data-act="save-cloud-asr">保存</button>
+        <button class="btn secondary sm" data-act="cancel-cloud-asr">取消</button>
+        <span class="mini">修改后点击保存才会生效</span>
+      </div>
+      <div class="notice gray">默认密钥已写入页面源码，请勿把此 HTML 公开发布或上传到公开仓库。</div>
+      <div class="notice gray">发给别人时，对方需要填写自己的 Key，或使用你部署的代理地址。点“下载分享版 HTML”会把当前云端配置一起写入文件；浏览器直接调用阿里云接口可能被 CORS 拦截。</div>
+    </div>
+    <div class="card" hidden>
+      <h3 style="display:flex;align-items:center;justify-content:space-between;gap:8px">AI 接口<span class="pill gray" id="aiState">默认配置</span></h3>
+      <p class="mini">页面已内置 DeepSeek 接口。默认只读；需要换地址、模型或密钥时，点击“编辑”，改完保存。不点击编辑时始终保持默认值。</p>
+      <div class="field"><label for="llmBase">接口地址</label><input id="llmBase" class="readonly" readonly value="https://api.deepseek.com/v1"></div>
+      <div class="two">
+        <div class="field"><label for="llmModel">模型名称</label><input id="llmModel" class="readonly" readonly value="deepseek-chat"></div>
+        <div class="field"><label for="llmKey">API Key</label><input id="llmKey" type="password" class="readonly" readonly placeholder="由后端提供"></div>
+      </div>
+      <div class="field"><label for="llmMode">AI 服务</label><select id="llmMode"><option value="auto">自动（配置了就用）</option><option value="off">关闭，使用规则模板</option></select></div>
+      <div class="actions" id="llmEditActions">
+        <button class="btn sm" data-act="edit-llm">编辑</button>
+        <button class="btn secondary sm" data-act="test-llm">测试 AI 接口</button>
+        <span class="mini">密钥仅保存在本机浏览器</span>
+      </div>
+      <div class="actions" id="llmSaveActions" hidden>
+        <button class="btn green sm" data-act="save-llm">保存</button>
+        <button class="btn secondary sm" data-act="cancel-llm">取消</button>
+        <span class="mini">修改后点击保存才会生效</span>
+      </div>
+      <div class="notice gray">默认密钥已经写在页面源码中，请勿把此 HTML 公开发布或上传到公开仓库。</div>
+      <div class="notice blue">浏览器直接调用第三方接口可能被 CORS 拦截；若测试失败，通常是接口不允许跨域。此时仍可使用规则模板，或改成支持跨域的接口/代理。</div>
+      <div class="settingrow"><div><b>朗读速度</b><div class="mini">用于示范朗读与跟读</div></div><input type="range" id="ttsRateSetting" min="0.5" max="1.5" step="0.05" style="width:130px"></div>
+    </div>
+    <div class="card">
+      <h3>数据管理</h3>
+      <div id="dataStats" class="mini" style="line-height:1.9"></div>
+      <div class="actions mt">
+        <button class="btn secondary" data-act="backup">导出 JSON 备份</button>
+        <button class="btn secondary" data-act="restore">导入备份</button>
+        <button class="btn danger" data-act="clear-data">清空全部数据</button>
+      </div>
+      <div class="notice gray">备份包含课程文稿、生词、词库与设置，不包含原始录音；录音只保存在本机浏览器数据库（IndexedDB）。</div>
+    </div>
+    <div class="card">
+      <h3>使用提示</h3>
+      <div class="listitem"><b>麦克风权限</b><div class="mini">必须通过 http://localhost 或 https 打开；直接双击 HTML 文件时浏览器会禁止麦克风。</div></div>
+      <div class="listitem"><b>如何启用麦克风</b><div class="mini">双击本目录的 <b>启动.bat</b>，脚本会启动后端并打开 <code>http://127.0.0.1:8765</code>；按提示输入 DeepSeek / 阿里云 Key（可留空）。</div></div>
+      <div class="listitem"><b>分享给别人录音</b><div class="mini">直接发 HTML 文件，对方用 file:// 打开时浏览器会禁用麦克风。请部署到 HTTPS 静态托管并发送网址；若要 AI/云端转写，后端也要部署到公网，并在本页填写后端地址。</div></div>
+      <div class="listitem"><b>只上传音频文件</b><div class="mini">file:// 下不能录音，但可以导入音频；云端转写需要后端运行并配置阿里云 Key。</div></div>
+      <div class="listitem"><b>浏览器实时识别</b><div class="mini">Chrome / Edge 可用，依赖其云端语音服务；网络受限时会自动降级为“只录音”，此时可在文稿区手动补录。</div></div>
+      <div class="listitem"><b>隐私</b><div class="mini">所有数据默认留在本机；只有主动使用在线翻译、AI 或云端转写时，必要文本/音频才会发送到后端及对应服务商。</div></div>
+      <div class="actions mt"><button class="btn secondary sm" data-act="goto" data-page="classroom">去开始一节课</button></div>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modalbox" id="modalBox"></div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<input type="file" id="audioImport" accept="audio/*,video/*" hidden>
+<input type="file" id="restoreFile" accept=".json,application/json" hidden>
+
+<script>
+/* =========================================================
+   智在记录 · 外语课堂学习助手
+   单文件前端：数据保存在 localStorage / IndexedDB；
+   浏览器语音识别 + 在线翻译；AI/云端转写通过后端 server.py，页面不保存 Key。
+   ========================================================= */
+"use strict";
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const escAttr = esc;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const LS_KEY = "zhizai.v4";
+const OLD_KEY = "zhizaiState";
+
+const LANG_META = {
+  "en-US": { code: "en", label: "英语", speech: "en-US", tts: "en-US", ocr: "eng", latin: true },
+  "ja-JP": { code: "ja", label: "日语", speech: "ja-JP", tts: "ja-JP", ocr: "jpn", latin: false },
+  "ko-KR": { code: "ko", label: "韩语", speech: "ko-KR", tts: "ko-KR", ocr: "kor", latin: false },
+  "fr-FR": { code: "fr", label: "法语", speech: "fr-FR", tts: "fr-FR", ocr: "fra", latin: true },
+  "de-DE": { code: "de", label: "德语", speech: "de-DE", tts: "de-DE", ocr: "deu", latin: true }
+};
+const TARGET_LABEL = { "zh-CN": "简体中文", en: "English" };
+const LANGUAGE_NAME = {
+  "英语 English": "en-US", "日语 日本語": "ja-JP", "韩语 한국어": "ko-KR",
+  "法语 Français": "fr-FR", "德语 Deutsch": "de-DE"
+};
+
+const DEMO_LINES = [
+  { speaker: "外教 · Teacher", original: "The central argument of this paper is that language shapes the way we perceive the world.", translation: "这篇论文的核心论点是：语言塑造了我们感知世界的方式。", t: 0 },
+  { speaker: "学生 · Student", original: "Could you explain what 'perceive' means in this context?", translation: "您能解释一下在这个语境中 perceive 是什么意思吗？", t: 7 },
+  { speaker: "外教 · Teacher", original: "To perceive means to become aware of something through the senses or the mind.", translation: "Perceive 指通过感官或思维意识到某事物。", t: 13 },
+  { speaker: "外教 · Teacher", original: "For your assignment, compare two examples of cultural metaphors.", translation: "课后作业：比较两个文化隐喻的例子。", t: 20 }
+];
+
+const SENTENCE_MAP = {
+  "The central argument of this paper is that language shapes the way we perceive the world.": "这篇论文的核心论点是：语言塑造了我们感知世界的方式。",
+  "Could you explain what 'perceive' means in this context?": "您能解释一下在这个语境中 perceive 是什么意思吗？",
+  "To perceive means to become aware of something through the senses or the mind.": "perceive 指通过感官或思维意识到某事物。",
+  "For your assignment, compare two examples of cultural metaphors.": "课后作业：比较两个文化隐喻的例子。"
+};
+
+const GLOSSARY = {
+  perceive: { meaning: "感知；察觉；理解", phonetic: "/pəˈsiːv/", pos: "v." },
+  argument: { meaning: "论点；论据；争论", phonetic: "/ˈɑːɡjumənt/", pos: "n." },
+  cultural: { meaning: "文化的", phonetic: "/ˈkʌltʃərəl/", pos: "adj." },
+  culture: { meaning: "文化", phonetic: "/ˈkʌltʃə/", pos: "n." },
+  metaphor: { meaning: "隐喻；比喻", phonetic: "/ˈmetəfə/", pos: "n." },
+  language: { meaning: "语言", phonetic: "/ˈlæŋɡwɪdʒ/", pos: "n." },
+  assignment: { meaning: "作业；任务", phonetic: "/əˈsaɪnmənt/", pos: "n." },
+  compare: { meaning: "比较；对比", phonetic: "/kəmˈpeə/", pos: "v." },
+  context: { meaning: "语境；上下文", phonetic: "/ˈkɒntekst/", pos: "n." },
+  senses: { meaning: "感官；感觉", phonetic: "/sensɪz/", pos: "n." },
+  aware: { meaning: "意识到的；知道的", phonetic: "/əˈweə/", pos: "adj." },
+  central: { meaning: "中心的；核心的", phonetic: "/ˈsentrəl/", pos: "adj." },
+  paper: { meaning: "论文；纸张", phonetic: "/ˈpeɪpə/", pos: "n." },
+  lecture: { meaning: "讲座；授课", phonetic: "/ˈlektʃə/", pos: "n." },
+  phonetics: { meaning: "语音学", phonetic: "/fəˈnetɪks/", pos: "n." },
+  morpheme: { meaning: "语素；词素", phonetic: "/ˈmɔːfiːm/", pos: "n." },
+  syntax: { meaning: "句法；语法", phonetic: "/ˈsɪntæks/", pos: "n." },
+  semantic: { meaning: "语义的", phonetic: "/sɪˈmæntɪk/", pos: "adj." },
+  pragmatics: { meaning: "语用学", phonetic: "/præɡˈmætɪks/", pos: "n." },
+  discourse: { meaning: "话语；语篇", phonetic: "/ˈdɪskɔːs/", pos: "n." }
+};
+
+const STOPWORDS = new Set("the a an and or but if then that this these those is are was were be been being of to in on for with as at by from it its we you they he she i not no so do does did have has had will would can could should may might about into over after before more most other some such only own same than too very just also there their them your our his her what which who whom when where why how all any both each few many much means mean become becomes something through explain compare example examples".split(" "));
+
+const DEFAULT_SETTINGS = {
+  apiBase: "",
+  asrMode: "auto",
+  translateMode: "auto",
+  autoTranslate: true,
+  ttsRate: 1,
+  ocr: true,
+  llmMode: "auto",
+  llmBase: "https://api.deepseek.com/v1",
+  llmModel: "deepseek-chat",
+  llmKey: "",
+  asrApiBase: "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  asrModel: "qwen3-asr-flash",
+  asrKey: "",
+  asrProxy: ""
+};
+
+let state = null;
+let service = { connected: false, asr: false, llm: false, info: null, checked: false };
+let rec = { active: false, startedAt: 0, timer: null, stream: null, mediaRecorder: null, chunks: [], recognition: null, interim: "", asrFailures: 0, stopAsr: false, audioCtx: null, raf: 0, elapsed: 0 };
+let reviewState = null;
+let llmEditing = false;
+let cloudAsrEditing = false;
+let navDepth = 0;
+let translationCache = new Map();
+let translationInflight = new Map();
+let audioCache = new Map();
+let audioPlayer = null;
+let audioStopHandler = null;
+let tesseractPromise = null;
+let saveTimer = null;
+
+/* ---------------- 基础工具 ---------------- */
+function fmtClock(sec) {
+  sec = Math.max(0, Math.floor(Number(sec) || 0));
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  return (h ? String(h).padStart(2, "0") + ":" : "") + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+function fmtDuration(sec) {
+  sec = Math.max(0, Math.round(Number(sec) || 0));
+  if (!sec) return "—";
+  if (sec < 60) return sec + " 秒";
+  const m = Math.floor(sec / 60), s = sec % 60;
+  if (m < 60) return s ? `${m} 分 ${s} 秒` : `${m} 分钟`;
+  const h = Math.floor(m / 60);
+  return `${h} 小时 ${m % 60} 分`;
+}
+function fmtDate(iso) {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return String(iso);
+  return d.toLocaleString("zh-CN", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
+}
+function fmtSize(n) {
+  n = Number(n) || 0;
+  if (n < 1024) return n + " B";
+  if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+  return (n / 1024 / 1024).toFixed(1) + " MB";
+}
+function nowISO() { return new Date().toISOString(); }
+function safeISO(value) {
+  const d = new Date(value);
+  return isNaN(d.getTime()) ? nowISO() : d.toISOString();
+}
+function safeName(s) { return String(s || "未命名").replace(/[\\/:*?"<>|]/g, "_").slice(0, 60); }
+function download(data, filename, type) {
+  const blob = data instanceof Blob ? data : new Blob([data], { type });
+  const a = document.createElement("a");
+  const url = URL.createObjectURL(blob);
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+}
+function toast(message, type = "info", ms = 3200) {
+  const box = $("#toasts");
+  if (!box) return;
+  const el = document.createElement("div");
+  el.className = "toast " + type;
+  el.textContent = message;
+  box.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity .3s"; setTimeout(() => el.remove(), 320); }, ms);
+}
+function debounceSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveStateNow, 180);
+}
+function saveStateNow() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+  catch (e) { toast("本地存储空间不足，建议导出备份后清理旧课程。", "error", 6000); }
+}
+function saveState() { debounceSave(); }
+
+/* ---------------- 数据加载 / 迁移 ---------------- */
+function defaultState() {
+  return {
+    version: 4,
+    sessions: [], words: [], dicts: [], materials: [],
+    currentId: null, reviewId: null, practiceId: null,
+    settings: { ...DEFAULT_SETTINGS },
+    meta: { createdAt: nowISO(), lastBackup: "" }
+  };
+}
+function normalizeState() {
+  if (!state || typeof state !== "object") state = defaultState();
+  if (!Array.isArray(state.sessions)) state.sessions = [];
+  if (!Array.isArray(state.words)) state.words = [];
+  if (!Array.isArray(state.dicts)) state.dicts = [];
+  if (!Array.isArray(state.materials)) state.materials = [];
+  if (!state.settings) state.settings = {};
+  state.settings = { ...DEFAULT_SETTINGS, ...state.settings };
+  state.settings.ttsRate = Math.max(0.5, Math.min(1.5, Number(state.settings.ttsRate) || 1));
+  ["asrApiBase", "asrModel", "asrKey", "asrProxy"].forEach((k) => {
+    state.settings[k] = String(state.settings[k] || "").trim();
+  });
+  if (!state.settings.asrApiBase) state.settings.asrApiBase = DEFAULT_SETTINGS.asrApiBase;
+  if (!state.settings.asrModel) state.settings.asrModel = DEFAULT_SETTINGS.asrModel;
+  if (!["auto", "browser", "server", "off"].includes(state.settings.asrMode)) state.settings.asrMode = "auto";
+  if (!["auto", "mymemory", "google", "llm", "off"].includes(state.settings.translateMode)) state.settings.translateMode = "auto";
+  if (!["auto", "off"].includes(state.settings.llmMode)) state.settings.llmMode = "auto";
+  state.settings.autoTranslate = state.settings.autoTranslate !== false;
+  state.settings.ocr = state.settings.ocr !== false;
+  if (!state.meta) state.meta = { createdAt: nowISO(), lastBackup: "" };
+  if (!state.settings.llmBase) state.settings.llmBase = DEFAULT_SETTINGS.llmBase;
+  if (!state.settings.llmModel) state.settings.llmModel = DEFAULT_SETTINGS.llmModel;
+  // 密钥只允许存在于后端：清除历史版本可能留在浏览器里的 Key
+  delete state.settings.llmKey;
+  delete state.settings.asrKey;
+  delete state.settings.asrProxy;
+  state.materials.forEach((m) => {
+    m.id = String(m.id || uid());
+    m.name = String(m.name || "课件");
+    m.size = Number(m.size) || 0;
+    m.kind = m.kind || materialKind(m);
+    m.ocr = String(m.ocr || "");
+    m.error = String(m.error || "");
+    m.progress = "";
+    if (m.ocrState === "loading") { m.ocrState = "error"; m.error = "上次解析中断，请重新导入或点“粘贴文字”"; }
+    else if (!m.ocr && !m.ocrState) { m.ocrState = "error"; m.error = "尚未提取文字，请删除后重新导入，或点“粘贴文字”"; }
+  });
+  // 同名专业词库自动合并，避免出现两个“论文”之类的重复词库
+  const dictMap = new Map();
+  state.dicts.forEach((d) => {
+    const name = String((d && d.name) || "未命名词库").trim() || "未命名词库";
+    const key = name.toLowerCase();
+    let target = dictMap.get(key);
+    if (!target) {
+      target = { id: String((d && d.id) || uid()), name, words: [], createdAt: (d && d.createdAt) || nowISO() };
+      dictMap.set(key, target);
+    }
+    mergeDictWords(target, d && Array.isArray(d.words) ? d.words : []);
+  });
+  state.dicts = Array.from(dictMap.values());
+  state.sessions.forEach((s) => {
+    s.id = String(s.id || uid());
+    s.lines = Array.isArray(s.lines) ? s.lines : [];
+    s.status = s.status === "draft" ? "draft" : "done";
+    s.type = s.type || "外教课程";
+    s.language = normalizeLanguage(s.language);
+    s.target = s.target === "en" ? "en" : "zh-CN";
+    s.createdAt = s.createdAt || (s.date ? safeISO(s.date) : nowISO());
+    s.endedAt = s.endedAt || null;
+    s.duration = Number(s.duration) || 0;
+    s.summary = s.summary || null;
+    s.quiz = s.quiz || null;
+    s.qa = Array.isArray(s.qa) ? s.qa : [];
+    s.audio = !!s.audio;
+    s.isDemo = !!s.isDemo;
+    s.lines.forEach((l) => {
+      l.id = String(l.id || uid());
+      l.original = String(l.original || "");
+      l.translation = String(l.translation || "");
+      l.speaker = l.speaker || "课堂语音";
+      l.t = (l.t === 0 || l.t) ? Number(l.t) : null;
+      l.trState = l.translation ? "done" : (l.trState || "");
+      l.flagged = !!l.flagged;
+    });
+  });
+  state.words.forEach((w) => {
+    w.id = String(w.id || uid());
+    w.word = String(w.word || "").trim();
+    w.meaning = String(w.meaning || "");
+    w.phonetic = String(w.phonetic || "");
+    w.pos = String(w.pos || "");
+    w.example = String(w.example || "");
+    w.createdAt = w.createdAt || nowISO();
+    w.sessionId = w.sessionId ? String(w.sessionId) : null;
+    w.srs = w.srs && typeof w.srs === "object" ? w.srs : { level: 0, due: nowISO(), reviews: 0 };
+    w.srs.level = Math.max(0, Math.min(5, Number(w.srs.level) || 0));
+    w.srs.due = w.srs.due || nowISO();
+    w.srs.reviews = Number(w.srs.reviews) || 0;
+  });
+  if (state.currentId && !state.sessions.some((s) => s.id === String(state.currentId))) state.currentId = null;
+  if (state.reviewId && !state.sessions.some((s) => s.id === String(state.reviewId))) state.reviewId = null;
+  if (state.practiceId && !state.sessions.some((s) => s.id === String(state.practiceId))) state.practiceId = null;
+}
+function normalizeLanguage(value) {
+  if (!value) return "en-US";
+  if (LANG_META[value]) return value;
+  return LANGUAGE_NAME[value] || "en-US";
+}
+function migrateOld() {
+  let old = null;
+  try { old = JSON.parse(localStorage.getItem(OLD_KEY) || "null"); } catch (e) { old = null; }
+  if (!old || typeof old !== "object") return null;
+  const st = defaultState();
+  const now = nowISO();
+  st.words = (Array.isArray(old.words) ? old.words : []).map((w) => ({
+    id: uid(), word: String(w.word || ""), meaning: String(w.meaning || ""),
+    phonetic: "", pos: String(w.meta || ""), example: String(w.example || ""),
+    sessionId: null, createdAt: now, srs: { level: 0, due: now, reviews: 0 }
+  })).filter((w) => w.word);
+  st.dicts = (Array.isArray(old.dicts) ? old.dicts : []).map((d) => ({
+    id: uid(), name: String(d.name || "词库"), words: Array.isArray(d.words) ? d.words : [], createdAt: now
+  }));
+  st.materials = (Array.isArray(old.materials) ? old.materials : []).map((m) => ({
+    id: uid(), name: String(m.name || "课件"), size: Number(m.size) || 0, type: "",
+    date: m.date || now, ocr: ""
+  }));
+  const sessions = Array.isArray(old.sessions) ? old.sessions : [];
+  sessions.forEach((s) => {
+    const lines = (Array.isArray(s.lines) ? s.lines : []).map((l) => ({
+      id: uid(), speaker: l.speaker || "课堂语音", original: String(l.original || ""),
+      translation: String(l.translation || ""), t: null, trState: l.translation ? "done" : "", flagged: false
+    })).filter((l) => l.original);
+    if (!lines.length) return;
+    st.sessions.push({
+      id: String(s.id || uid()), name: String(s.name || "迁移的课堂记录"), type: s.type || "外教课程",
+      language: normalizeLanguage(s.language), target: "zh-CN",
+      createdAt: s.date ? safeISO(s.date) : now, endedAt: null,
+      duration: 0, lines, status: "done", summary: null, quiz: null, qa: [], audio: false
+    });
+  });
+  if (Array.isArray(old.lines) && old.lines.length && !st.sessions.some((s) => s.status === "done")) {
+    st.sessions.push({
+      id: uid(), name: "迁移的课堂记录", type: "外教课程", language: "en-US", target: "zh-CN",
+      createdAt: now, endedAt: null, duration: 0, status: "done", summary: null, quiz: null, qa: [], audio: false,
+      lines: old.lines.map((l) => ({ id: uid(), speaker: l.speaker || "课堂语音", original: String(l.original || ""), translation: String(l.translation || ""), t: null, trState: l.translation ? "done" : "", flagged: false })).filter((l) => l.original)
+    });
+  }
+  return st;
+}
+function loadState() {
+  let loaded = null;
+  try { loaded = JSON.parse(localStorage.getItem(LS_KEY) || "null"); } catch (e) { loaded = null; }
+  if (!loaded) loaded = migrateOld();
+  state = loaded || defaultState();
+  normalizeState();
+  if (!state.currentId) {
+    const done = doneSessions();
+    if (done.length) state.currentId = done[0].id;
+  }
+  if (!state.reviewId) {
+    const done = doneSessions();
+    if (done.length) state.reviewId = done[0].id;
+  }
+  if (!state.practiceId) {
+    const done = doneSessions();
+    if (done.length) state.practiceId = done[0].id;
+  }
+  if (state.currentId) {
+    const s = state.sessions.find((x) => x.id === state.currentId);
+    if (s && s.status === "done" && s.lines.length) state.reviewId = state.reviewId || s.id;
+  }
+  saveStateNow();
+}
+
+/* ---------------- IndexedDB 音频 ---------------- */
+function idbOpen() {
+  return new Promise((resolve, reject) => {
+    if (!("indexedDB" in window)) return reject(new Error("浏览器不支持 IndexedDB"));
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (!settled) { settled = true; reject(new Error("IndexedDB 打开超时")); }
+    }, 5000);
+    let req;
+    try { req = indexedDB.open("zhizai-audio", 1); }
+    catch (e) { clearTimeout(timer); reject(e); return; }
+    req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains("audio")) req.result.createObjectStore("audio"); };
+    req.onsuccess = () => {
+      clearTimeout(timer);
+      if (settled) { try { req.result.close(); } catch (e) {} return; }
+      settled = true;
+      resolve(req.result);
+    };
+    req.onerror = () => { clearTimeout(timer); if (!settled) { settled = true; reject(req.error); } };
+    req.onblocked = () => { clearTimeout(timer); if (!settled) { settled = true; reject(new Error("IndexedDB 被其他页面占用")); } };
+  });
+}
+async function idbPut(id, blob) {
+  const db = await idbOpen();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction("audio", "readwrite");
+    tx.objectStore("audio").put({ blob, date: nowISO() }, String(id));
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => reject(tx.error);
+  });
+}
+async function idbGet(id) {
+  const db = await idbOpen();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction("audio", "readonly");
+    const req = tx.objectStore("audio").get(String(id));
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function idbDelete(id) {
+  try {
+    const db = await idbOpen();
+    await new Promise((resolve) => {
+      const tx = db.transaction("audio", "readwrite");
+      tx.objectStore("audio").delete(String(id));
+      tx.oncomplete = resolve; tx.onerror = resolve;
+    });
+  } catch (e) { /* ignore */ }
+}
+async function idbClear() {
+  try {
+    const db = await idbOpen();
+    await new Promise((resolve) => {
+      const tx = db.transaction("audio", "readwrite");
+      tx.objectStore("audio").clear();
+      tx.oncomplete = resolve; tx.onerror = resolve;
+    });
+  } catch (e) { /* ignore */ }
+}
+
+/* ---------------- 会话 / 页面 ---------------- */
+function doneSessions() {
+  return state.sessions.filter((s) => s.status === "done").sort((a, b) => new Date(b.endedAt || b.createdAt) - new Date(a.endedAt || a.createdAt));
+}
+function currentSession() { return state.sessions.find((s) => s.id === state.currentId) || null; }
+function reviewSession() {
+  let s = state.sessions.find((x) => x.id === state.reviewId);
+  if (!s || s.status !== "done") s = doneSessions()[0] || null;
+  return s;
+}
+function practiceSession() {
+  let s = state.sessions.find((x) => x.id === state.practiceId);
+  if (!s || s.status !== "done" || !s.lines.length) s = reviewSession();
+  return s;
+}
+function newSessionFromForm() {
+  const s = {
+    id: uid(),
+    name: ($("#courseName").value || "").trim() || "未命名课程",
+    type: $("#courseType").value || "外教课程",
+    language: normalizeLanguage($("#language").value),
+    target: $("#targetLang").value === "en" ? "en" : "zh-CN",
+    createdAt: nowISO(), endedAt: null, duration: 0, lines: [],
+    status: "draft", summary: null, quiz: null, qa: [], audio: false
+  };
+  state.sessions.unshift(s);
+  state.currentId = s.id;
+  saveStateNow();
+  return s;
+}
+function syncSessionFromForm() {
+  const s = currentSession();
+  if (!s) return;
+  s.name = ($("#courseName").value || "").trim() || s.name || "未命名课程";
+  s.type = $("#courseType").value;
+  s.language = normalizeLanguage($("#language").value);
+  s.target = $("#targetLang").value === "en" ? "en" : "zh-CN";
+  saveState();
+}
+function syncFormFromSession() {
+  const s = currentSession();
+  $("#courseName").value = s ? s.name : "Academic English Lecture";
+  $("#courseType").value = s ? s.type : "外教课程";
+  $("#language").value = s ? s.language : "en-US";
+  $("#targetLang").value = s ? (s.target || "zh-CN") : "zh-CN";
+}
+function activePageName() {
+  const el = $(".page.active");
+  return el ? el.id.replace("page-", "") : "";
+}
+function pageFromHash() {
+  const name = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+  return name && $("#page-" + name) ? name : "";
+}
+function go(page, push = true) {
+  if (!$("#page-" + page)) return;
+  const prev = activePageName();
+  closeModal();
+  $$(".page").forEach((p) => p.classList.toggle("active", p.id === "page-" + page));
+  $$(".navbtn").forEach((b) => b.classList.toggle("active", b.dataset.page === page));
+  try { renderPage(page); } catch (e) { console.error(e); toast("页面渲染出错：" + e.message, "error"); }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (push && prev && prev !== page && location.hash !== "#" + page) {
+    navDepth++;
+    try { history.pushState({ zhizai: true, page, navDepth }, "", "#" + page); }
+    catch (e) { try { location.hash = page; } catch (_) {} }
+  }
+}
+function goBack() {
+  if (navDepth > 0) history.back();
+  else go("dashboard");
+}
+window.addEventListener("popstate", (e) => {
+  const st = e.state;
+  const target = (st && st.page) || pageFromHash();
+  if (!target) return;
+  navDepth = st && typeof st.navDepth === "number" ? st.navDepth : 0;
+  if (activePageName() !== target) go(target, false);
+});
+window.addEventListener("hashchange", () => {
+  const target = pageFromHash();
+  if (target && activePageName() !== target) { navDepth = 0; go(target, false); }
+});
+function renderPage(page) {
+  if (page === "dashboard") renderDashboard();
+  else if (page === "classroom") { renderClassroom(); renderTranscript(); }
+  else if (page === "vocab") renderVocab();
+  else if (page === "materials") renderMaterials();
+  else if (page === "review") renderReview();
+  else if (page === "practice") renderPractice();
+  else if (page === "archive") renderArchive();
+  else if (page === "settings") renderSettingsPage();
+}
+function renderAll() {
+  try {
+    renderDashboard(); renderClassroom(); renderTranscript(); renderVocab(); renderMaterials();
+    renderReview(); renderPractice(); renderArchive(); renderSettingsPage(); renderService();
+  } catch (e) { console.error(e); }
+}
+
+/* ---------------- 服务连接 ---------------- */
+function getApiBase() {
+  const custom = (state && state.settings.apiBase || "").trim();
+  if (custom) return custom.replace(/\/+$/, "");
+  if (location.protocol === "file:") return "http://127.0.0.1:8765";
+  return "";
+}
+function apiUrl(path) { return getApiBase() + path; }
+async function fetchWithTimeout(url, options = {}, timeout = 8000) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeout);
+  try { return await fetch(url, { ...options, signal: ctrl.signal }); }
+  finally { clearTimeout(timer); }
+}
+async function getJSON(url, timeout = 8000) {
+  const res = await fetchWithTimeout(url, { cache: "no-store" }, timeout);
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return res.json();
+}
+async function postJSON(path, body, timeout = 60000) {
+  const res = await fetchWithTimeout(apiUrl(path), {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
+  }, timeout);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.detail || data.error || ("HTTP " + res.status));
+  return data;
+}
+async function checkService(silent = false) {
+  service.connected = false; service.asr = false; service.llm = false; service.info = null;
+  try {
+    const info = await getJSON(apiUrl("/api/health"), 2500);
+    service.connected = true;
+    service.asr = !!info.asr;
+    service.llm = !!info.llm;
+    service.info = info;
+  } catch (e) { service.connected = false; }
+  service.checked = true;
+  renderService();
+  renderSettingsPage();
+  renderAsrHint();
+  if (!silent) toast(service.connected ? "后端服务已连接" : "未检测到后端服务，AI/云端转写暂不可用", service.connected ? "ok" : "warn");
+}
+function renderService() {
+  const pill = $("#servicePill");
+  if (!pill) return;
+  if (service.connected) {
+    pill.textContent = "后端已连接";
+    pill.className = "pill green";
+  } else {
+    pill.textContent = "未连接后端";
+    pill.className = "pill";
+  }
+}
+function renderDashboard() {
+  const done = doneSessions();
+  const hour = new Date().getHours();
+  const greetEl = $("#greeting");
+  if (greetEl) greetEl.textContent = hour < 6 ? "夜深了" : hour < 12 ? "早上好" : hour < 18 ? "下午好" : "晚上好";
+  $("#statSessions").textContent = done.length;
+  $("#statWords").textContent = state.words.length;
+  $("#statDue").textContent = state.words.filter(isDue).length;
+  $("#statMinutes").textContent = Math.round(done.reduce((n, s) => n + (s.duration || 0), 0) / 60);
+  const banner = $("#setupBanner");
+  if (banner) {
+    if (!service.connected) {
+      const fileTip = location.protocol === "file:" ? " 当前是 file://，浏览器会禁用麦克风；自己用请双击「启动.bat」，发给别人请部署到 HTTPS（如 Netlify Drop）后发链接。" : "";
+      const aiTip = service.llm ? "后端 AI 可用。" : "AI 由后端提供，未连接时使用规则模板。";
+      banner.innerHTML = `<div class="notice blue">当前是 <b>单文件模式</b>：在线翻译、朗读、生词与本地记录可直接使用；实时识别需要 Chrome / Edge 与麦克风权限。${aiTip}${fileTip} <button class="linkbtn" data-act="goto" data-page="settings">查看设置 →</button></div>`;
+    } else {
+      banner.innerHTML = "";
+    }
+  }
+  const recent = done.slice(0, 4);
+  $("#recentSessions").innerHTML = recent.length
+    ? recent.map((s) => `<div class="listitem" style="cursor:pointer" data-act="open-session" data-id="${s.id}"><div class="row between"><div><div class="title">${esc(s.name)}</div><div class="mini">${esc(s.type)} · ${fmtDate(s.endedAt || s.createdAt)}</div></div><span class="pill">${s.lines.length} 句</span></div></div>`).join("")
+    : '<div class="empty">暂无课程，开始第一堂记录吧。</div>';
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - i); days.push(d);
+  }
+  const counts = days.map((d) => {
+    const next = new Date(d); next.setDate(d.getDate() + 1);
+    return done.filter((s) => {
+      const t = new Date(s.endedAt || s.createdAt);
+      return t >= d && t < next;
+    }).reduce((n, s) => n + s.lines.length, 0);
+  });
+  const max = Math.max(1, ...counts);
+  const names = ["日", "一", "二", "三", "四", "五", "六"];
+  const chart = $("#weekChart");
+  if (chart) {
+    chart.innerHTML = `<div class="weekbars">${days.map((d, i) => `<div class="weekbar" title="${counts[i]} 句"><i style="height:${Math.max(4, Math.round(counts[i] / max * 86))}px"></i><b>${counts[i]}</b><span>周${names[d.getDay()]}</span></div>`).join("")}</div>`;
+  }
+  const steps = [
+    ["课堂录音与双语转写", done.length > 0],
+    ["标记难句并积累生词", state.words.length > 0],
+    ["AI 总结与听力练习", done.some((s) => s.summary)],
+    ["复习归档与数据备份", !!state.meta.lastBackup]
+  ];
+  const path = $("#pathList");
+  if (path) {
+    path.innerHTML = steps.map(([t, ok], i) => `<div class="step ${ok ? "done" : ""}"><div class="no">${ok ? "✓" : i + 1}</div><div class="grow"><b>${t}</b> ${ok ? '<span class="pill green">已完成</span>' : '<span class="pill">待完成</span>'}</div></div>`).join("");
+  }
+}
+function renderClassroom() {
+  const s = currentSession();
+  const sessionSelect = $("#classroomSession");
+  if (sessionSelect) {
+    const list = state.sessions.slice().sort((a, b) => new Date(b.endedAt || b.createdAt) - new Date(a.endedAt || a.createdAt));
+    sessionSelect.innerHTML = list.length
+      ? list.map((x) => `<option value="${x.id}">${esc(x.name)} · ${fmtDate(x.endedAt || x.createdAt)} · ${x.status === "done" ? "已归档" : "待归档"}${x.isDemo ? " · 演示" : ""}</option>`).join("")
+      : '<option value="">暂无课程</option>';
+    sessionSelect.value = s ? s.id : "";
+    sessionSelect.disabled = rec.active;
+  }
+  const timer = $("#recordTimer");
+  if (timer && !rec.active) timer.textContent = fmtClock(s ? s.duration : 0);
+  const hasDraftContent = !!(s && s.status === "draft" && s.lines.length);
+  const st = $("#recordState");
+  if (st && !rec.active) st.textContent = s ? (s.status === "done" ? "课程已结束" : (hasDraftContent ? "待归档" : "尚未开始")) : "尚未开始";
+  const live = $("#liveStatus");
+  if (live && !rec.active) live.textContent = s ? (s.status === "done" ? "记录已结束" : (hasDraftContent ? "等待归档" : "等待输入")) : "等待输入";
+  const start = $("#startBtn"), stop = $("#stopBtn");
+  if (start) start.disabled = rec.active;
+  if (stop) {
+    stop.disabled = !(rec.active || hasDraftContent);
+    stop.title = !rec.active && hasDraftContent ? "归档当前课堂，归档后可在复盘和归档中查看" : "";
+  }
+}
+function cloudAsrReady(cfg) {
+  // 页面不再保存/使用云端 Key；文件转写只允许走后端 /api/transcribe。
+  return false;
+}
+function renderCloudAsrState() {
+  const el = $("#cloudAsrState");
+  if (!el) return;
+  if (cloudAsrReady()) {
+    el.textContent = state.settings.asrProxy ? "代理已配置" : ("已配置 · " + state.settings.asrModel);
+    el.className = "pill green";
+  } else {
+    el.textContent = "未配置";
+    el.className = "pill gray";
+  }
+}
+function renderSettingsPage() {
+  const box = $("#serviceDetail");
+  if (!box) return;
+  if (service.connected) {
+    const info = service.info || {};
+    box.className = "notice blue";
+    box.innerHTML = `<b>后端已连接</b> · 文件转写：${service.asr ? "可用" + (info.asr_model ? "（" + esc(info.asr_model) + "）" : "") : "未配置 Key"}<br>AI：${service.llm ? "可用" + (info.llm_model ? "（" + esc(info.llm_model) + "）" : "") : "未配置 Key"}<br><span class="mini">${esc(getApiBase() || location.origin)}</span>`;
+  } else {
+    box.className = "notice gray";
+    box.innerHTML = "未连接后端。当前可用：浏览器实时识别、语音合成、在线翻译、OCR 与全部本地记录功能。<br>AI 总结、AI 问答、AI 翻译与云端文件转写由后端提供；请双击“启动.bat”启动后端。";
+  }
+  const bn = $("#backendNotice");
+  if (bn) {
+    if (service.connected && (service.llm || service.asr)) {
+      const caps = [service.llm ? "AI" : "", service.asr ? "云端转写" : ""].filter(Boolean).join("、");
+      bn.className = "notice green";
+      bn.innerHTML = `后端已连接：${caps}可用，页面不保存任何 Key。`;
+    } else if (service.connected) {
+      bn.className = "notice blue";
+      bn.innerHTML = "后端已连接，但尚未配置 Key；AI 使用规则模板，文件转写不可用。";
+    } else {
+      bn.className = "notice blue";
+      bn.innerHTML = "AI 与云端转写：等待后端连接。未连接时使用规则模板、浏览器实时识别或手动补录。";
+    }
+  }
+  const aiState = $("#aiState");
+  if (aiState) {
+    aiState.textContent = service.llm ? "由后端提供" : "未连接后端";
+    aiState.className = "pill " + (service.llm ? "green" : "gray");
+  }
+  renderCloudAsrState();
+  const ds = $("#dataStats");
+  if (ds) {
+    const chars = JSON.stringify(state).length;
+    ds.innerHTML = `课程：${state.sessions.length} 门（已归档 ${doneSessions().length} 门）<br>生词：${state.words.length} 个 · 词库：${state.dicts.length} 个<br>课件记录：${state.materials.length} 个<br>本地数据量：约 ${fmtSize(chars * 2)}<br>上次备份：${state.meta.lastBackup ? fmtDate(state.meta.lastBackup) : "从未"}`;
+  }
+}
+
+/* ---------------- 翻译 ---------------- */
+function currentLangCode() {
+  const s = currentSession();
+  return LANG_META[s ? s.language : "en-US"].code;
+}
+function currentTargetCode() {
+  const s = currentSession();
+  return s ? (s.target || "zh-CN") : "zh-CN";
+}
+function providerChain() {
+  const mode = state.settings.translateMode;
+  if (mode === "off") return [];
+  if (mode === "mymemory") return ["mymemory"];
+  if (mode === "google") return ["google"];
+  if (mode === "llm") return llmAvailable() ? ["llm"] : [];
+  const chain = [];
+  if (navigator.onLine !== false) chain.push("mymemory", "google");
+  if (llmAvailable()) chain.push("llm");
+  if (service.connected && service.llm && state.settings.llmMode !== "off") chain.push("server");
+  return chain;
+}
+async function llmTranslate(text, source, target) {
+  const srcName = { en: "英语", ja: "日语", ko: "韩语", fr: "法语", de: "德语" }[source] || source;
+  const tgtName = target === "zh-CN" || target === "zh" ? "简体中文" : "英语";
+  const content = await llmChat([
+    { role: "system", content: "你是专业翻译。只输出译文，不要解释、不要加引号。" },
+    { role: "user", content: "把下面的" + srcName + "文本翻译成" + tgtName + "：\n" + text }
+  ]);
+  return String(content || "").trim();
+}
+function decodeHTML(s) {
+  const t = document.createElement("textarea");
+  t.innerHTML = String(s || "");
+  return t.value;
+}
+const _utf8Encoder = new TextEncoder();
+function utf8Bytes(str) { return _utf8Encoder.encode(String(str || "")).length; }
+function providerChunkBytes(provider) {
+  if (provider === "mymemory") return 450;   // 免费接口按查询字节数限制，留出安全余量
+  if (provider === "google") return 900;
+  return 1800;
+}
+function splitTranslationChunks(text, maxBytes) {
+  const full = String(text || "");
+  if (!full) return [];
+  if (utf8Bytes(full) <= maxBytes) return [full];
+  const chunks = [];
+  let buf = "";
+  const flush = () => { const t = buf.trim(); if (t) chunks.push(t); buf = ""; };
+  const units = full.match(/[^。！？!?；;\n]+[。！？!?；;]?/g) || [full];
+  for (const unit of units) {
+    if (utf8Bytes(buf + unit) <= maxBytes) { buf += unit; continue; }
+    flush();
+    if (utf8Bytes(unit) <= maxBytes) { buf = unit; continue; }
+    // 超长单句：优先按空格/逗号切，再按字符兜底
+    const pieces = unit.split(/(?<=[,，、\s])/);
+    for (const piece of pieces) {
+      if (utf8Bytes(buf + piece) <= maxBytes) { buf += piece; continue; }
+      flush();
+      if (utf8Bytes(piece) <= maxBytes) { buf = piece; continue; }
+      let part = "";
+      for (const ch of Array.from(piece)) {
+        if (utf8Bytes(part + ch) > maxBytes) { chunks.push(part); part = ""; }
+        part += ch;
+      }
+      buf = part;
+    }
+  }
+  flush();
+  return chunks;
+}
+function joinTranslated(parts, target) {
+  const cjk = target === "zh-CN" || target === "zh" || target === "ja" || target === "ko";
+  if (cjk) return parts.join("");
+  return parts.join(" ").replace(/\s+([,.!?;:])/g, "$1").trim();
+}
+async function myMemoryTranslate(text, source, target) {
+  const url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(text) + "&langpair=" + encodeURIComponent(source + "|" + target);
+  const j = await getJSON(url, 9000);
+  if (j && j.responseData && j.responseData.translatedText) {
+    const text = decodeHTML(j.responseData.translatedText);
+    if (/MYMEMORY WARNING|QUERY LENGTH LIMIT/i.test(text)) return "";
+    return text;
+  }
+  return "";
+}
+async function googleTranslate(text, source, target) {
+  const url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + encodeURIComponent(source) + "&tl=" + encodeURIComponent(target) + "&dt=t&q=" + encodeURIComponent(text);
+  const res = await fetchWithTimeout(url, {}, 9000);
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const j = await res.json();
+  if (Array.isArray(j) && Array.isArray(j[0])) return j[0].map((x) => x && x[0] ? x[0] : "").join("");
+  return "";
+}
+async function translateChunk(provider, text, source, target) {
+  if (provider === "llm") return llmTranslate(text, source, target);
+  if (provider === "server") return serverTranslate(text, source, target);
+  if (provider === "mymemory") return myMemoryTranslate(text, source, target);
+  if (provider === "google") return googleTranslate(text, source, target);
+  return "";
+}
+async function serverTranslate(text, source, target) {
+  const j = await postJSON("/api/translate", { text, source, target }, 30000);
+  return j.translation || "";
+}
+async function translateBetween(text, source, target) {
+  const key = String(text || "").trim();
+  if (!key) return "";
+  if (source === target) return key;
+  const cacheKey = source + "|" + target + "|" + key;
+  if (translationCache.has(cacheKey)) return translationCache.get(cacheKey);
+  if (translationInflight.has(cacheKey)) return translationInflight.get(cacheKey);
+  const task = (async () => {
+    const chain = providerChain();
+    for (const provider of chain) {
+      try {
+        const chunks = splitTranslationChunks(key, providerChunkBytes(provider));
+        if (!chunks.length) continue;
+        const parts = [];
+        for (const chunk of chunks) {
+          const out = await translateChunk(provider, chunk, source, target);
+          if (!out || !out.trim()) throw new Error("该段翻译为空");
+          parts.push(out.trim());
+        }
+        const joined = joinTranslated(parts, target);
+        if (joined) {
+          translationCache.set(cacheKey, joined);
+          return joined;
+        }
+      } catch (e) { /* 尝试下一个服务 */ }
+    }
+    return "";
+  })().finally(() => translationInflight.delete(cacheKey));
+  translationInflight.set(cacheKey, task);
+  return task;
+}
+async function translateText(text) {
+  const key = String(text || "").trim();
+  if (!key) return "";
+  const source = currentLangCode();
+  const target = currentTargetCode();
+  if (source === target) return key;
+  if (source === "en" && target === "zh-CN" && SENTENCE_MAP[key]) return SENTENCE_MAP[key];
+  return translateBetween(key, source, target);
+}
+const translateQueue = [];
+let translateJobs = 0;
+function enqueueTranslate(line) {
+  if (!line || line.translation) return;
+  translateQueue.push(line);
+  pumpTranslate();
+}
+function pumpTranslate() {
+  while (translateJobs < 3 && translateQueue.length) {
+    const line = translateQueue.shift();
+    if (!line || line.translation) continue;
+    translateJobs++;
+    translateLine(line).finally(() => { translateJobs--; pumpTranslate(); });
+  }
+}
+async function translateLine(line) {
+  if (!line || line.translation) return;
+  line.trState = "loading";
+  updateLineTranslation(line);
+  const out = await translateText(line.original);
+  if (out) { line.translation = out; line.trState = "done"; }
+  else { line.trState = "error"; }
+  saveState();
+  updateLineTranslation(line);
+}
+
+/* ---------------- 文稿 ---------------- */
+function currentLines() {
+  const s = currentSession();
+  return s ? s.lines : [];
+}
+function highlight(text) {
+  const s = currentSession();
+  const lang = s ? s.language : "en-US";
+  if (!LANG_META[lang] || !LANG_META[lang].latin) return esc(text);
+  const parts = String(text || "").split(/([\p{L}][\p{L}'’\-]{2,})/gu);
+  return parts.map((p, i) => i % 2 === 1 ? `<span class="w" data-word="${escAttr(p)}">${esc(p)}</span>` : esc(p)).join("");
+}
+function translationHTML(line) {
+  if (line.translation) return esc(line.translation);
+  if (line.trState === "loading") return '<span class="mini">翻译中…</span>';
+  if (line.trState === "error") return '<button class="linkbtn" data-act="retry-translate" data-id="' + line.id + '">翻译失败，点击重试</button>';
+  if (!state.settings.autoTranslate) return '<span class="mini">未自动翻译</span>';
+  return '<span class="mini">等待翻译…</span>';
+}
+function renderTranscript() {
+  const el = $("#transcript");
+  if (!el) return;
+  const lines = currentLines();
+  const nearBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 90;
+  if (!lines.length) {
+    el.innerHTML = '<div class="empty">开始录音或添加演示文本，课堂内容将在这里显示。<br><br><button class="btn secondary sm" data-act="demo">载入演示课堂内容</button></div>';
+  } else {
+    el.innerHTML = lines.map((l) => `
+      <div class="line ${l.flagged ? "flagged" : ""}" data-line="${l.id}">
+        <div class="line-head"><span class="speaker">${esc(l.speaker || "课堂语音")}</span><span class="time">${l.t !== null && l.t !== undefined ? fmtClock(l.t) : "--:--"}</span></div>
+        <div class="orig">${highlight(l.original)}</div>
+        <div class="translation">${translationHTML(l)}</div>
+        <div class="line-actions">
+          <button class="btn tiny" data-act="play-line" data-id="${l.id}">▶ 播放</button>
+          <button class="btn tiny" data-act="loop-line" data-id="${l.id}" data-times="2">⟳ 循环</button>
+          <button class="btn tiny" data-act="mark-line" data-id="${l.id}">☆ 标记生词</button>
+          <button class="btn tiny" data-act="retranslate-line" data-id="${l.id}">重译</button>
+          <button class="btn tiny" data-act="edit-line" data-id="${l.id}">编辑</button>
+          <button class="btn tiny" data-act="del-line" data-id="${l.id}">删除</button>
+        </div>
+      </div>`).join("");
+  }
+  const count = $("#lineCount");
+  if (count) count.textContent = "共 " + lines.length + " 句";
+  if (nearBottom) el.scrollTop = el.scrollHeight;
+}
+function updateLineTranslation(line) {
+  const el = $('[data-line="' + line.id + '"] .translation');
+  if (el) el.innerHTML = translationHTML(line);
+}
+async function addLine(original, opts = {}) {
+  original = String(original || "").trim();
+  if (!original) return null;
+  let s = currentSession();
+  if (!s) s = newSessionFromForm();
+  if (s.status === "done") { s = newSessionFromForm(); }
+  const line = {
+    id: uid(),
+    speaker: opts.speaker || "外教 · Teacher",
+    original,
+    translation: opts.translation || "",
+    t: (opts.t === 0 || opts.t) ? Math.max(0, Number(opts.t)) : null,
+    trState: opts.translation ? "done" : "",
+    flagged: false
+  };
+  s.lines.push(line);
+  saveState();
+  renderTranscript();
+  renderClassroom();
+  if (!line.translation && state.settings.autoTranslate) enqueueTranslate(line);
+  return line;
+}
+function findLine(id) {
+  const s = currentSession();
+  return s ? s.lines.find((l) => l.id === id) : null;
+}
+function loadDemo() {
+  if (rec.active) { toast("正在录音，请先结束并归档后再载入演示", "warn"); return; }
+  let s = currentSession();
+  if (s && s.status === "draft" && s.lines.length) {
+    if (!confirm("当前课堂已有 " + s.lines.length + " 句未归档文稿。点击“确定”会先归档当前课堂，再载入演示；点击“取消”返回。")) return;
+    s.status = "done";
+    s.endedAt = nowISO();
+    saveStateNow();
+  }
+  if (!s || s.status === "done") s = newSessionFromForm();
+  s.name = s.name || ($("#courseName").value || "").trim() || "Academic English Lecture";
+  const target = $("#targetLang").value;
+  s.lines = DEMO_LINES.map((x) => ({
+    id: uid(), speaker: x.speaker, original: x.original,
+    translation: target === "en" ? x.original : x.translation,
+    t: x.t, trState: "done", flagged: false
+  }));
+  s.status = "done";
+  s.endedAt = nowISO();
+  s.duration = Math.max(90, s.duration || 0);
+  s.isDemo = true;
+  saveStateNow();
+  renderAll();
+  go("classroom");
+  toast("演示已载入，可在“查看历史课程”切回之前的课堂", "ok", 5000);
+}
+function addManual() {
+  const text = $("#manualText").value.trim();
+  if (!text) { toast("请先输入课堂原文", "warn"); return; }
+  addLine(text);
+  $("#manualText").value = "";
+  toast(rec.active ? "已添加到课堂文稿" : "已添加；点击“结束并归档”即可保存为课程", "ok", 4500);
+}
+function markWordCandidates(text) {
+  const words = String(text || "").match(/[\p{L}][\p{L}'’\-]{3,}/gu) || [];
+  const seen = new Set();
+  return words.filter((w) => {
+    const k = w.toLowerCase();
+    if (seen.has(k) || STOPWORDS.has(k)) return false;
+    seen.add(k); return true;
+  }).slice(0, 12);
+}
+function openMarkModal(lineId) {
+  const line = findLine(lineId);
+  if (!line) return;
+  const words = markWordCandidates(line.original);
+  openModal(`
+    <h3>选择要标记的单词</h3>
+    <p class="mini">来自：${esc(line.original)}</p>
+    <div class="chips">${words.length ? words.map((w) => `<button class="chip" data-act="pick-word" data-word="${escAttr(w)}" data-line="${lineId}">${esc(w)}</button>`).join("") : '<span class="mini">这句话没有可拆分的单词，可自定义输入。</span>'}</div>
+    <div class="field"><label>或输入单词 / 短语</label><input id="customWord" placeholder="例如：perceive"></div>
+    <div class="actions"><button class="btn" data-act="pick-custom" data-line="${lineId}">继续</button><button class="btn secondary" data-act="close-modal">取消</button></div>
+  `);
+}
+function combineMeaning(zh, en) {
+  const z = String(zh || "").trim();
+  const e = String(en || "").trim();
+  if (z && e) return "中文：" + z + "\n英文：" + e;
+  if (z) return "中文：" + z;
+  if (e) return "英文：" + e;
+  return "";
+}
+function openWordModal(word, lineId, editId) {
+  const line = lineId ? findLine(lineId) : null;
+  const existing = editId ? state.words.find((w) => w.id === editId) : state.words.find((w) => w.word.toLowerCase() === String(word || "").toLowerCase());
+  const gloss = glossaryLookup(word) || {};
+  const m = existing || gloss;
+  const wordText = existing ? existing.word : (word || "");
+  const initialMeaning = m.meaning || "";
+  const dictOptions = (state.dicts || []).map((d) => `<option value="${d.id}">${esc(d.name)}（${(d.words || []).length} 词）</option>`).join("");
+  const defaultDictName = ($("#dictName") ? $("#dictName").value : "") || "课件专业词库";
+  openModal(`
+    <h3>${existing ? "编辑生词" : "添加生词"}</h3>
+    <div class="field"><label>单词 / 短语</label><input id="wmWord" value="${escAttr(wordText)}"></div>
+    <div class="two">
+      <div class="field"><label>音标</label><input id="wmPhonetic" value="${escAttr(m.phonetic || "")}" placeholder="/pəˈsiːv/"></div>
+      <div class="field"><label>词性</label><input id="wmPos" value="${escAttr(m.pos || "")}" placeholder="v. / n. / adj."></div>
+    </div>
+    <div class="field"><label for="wmMeaning">释义（中文 + 英文）</label><textarea id="wmMeaning" rows="4" style="min-height:96px" placeholder="中文：地下铁路&#10;英文：An underground railway...">${esc(initialMeaning)}</textarea></div>
+    <div class="field"><label>原文例句</label><textarea id="wmExample" rows="2">${esc(existing ? existing.example : (line ? line.original : (m.example || "")))}</textarea></div>
+    <div class="field"><label for="wmDict">加入右侧专业词库</label><select id="wmDict">${dictOptions}<option value="__new__">＋ 新建词库</option></select></div>
+    <div class="field" id="wmDictNameWrap" ${state.dicts.length ? "hidden" : ""}><label for="wmDictName">新词库名称</label><input id="wmDictName" value="${escAttr(defaultDictName)}"></div>
+    <div class="actions">
+      <button class="btn" data-act="save-word" data-id="${existing ? existing.id : ""}" data-line="${lineId || ""}">保存到生词本</button>
+      <button class="btn secondary" data-act="save-word-dict" data-line="${lineId || ""}">加入词库</button>
+      <button class="btn secondary" data-act="close-modal">取消</button>
+      ${existing ? `<button class="btn danger" data-act="delete-word" data-id="${existing.id}">删除</button>` : ""}
+    </div>
+    <div class="mini" style="margin-top:6px">「保存到生词本」用于复习；「加入词库」会把当前单词写入右侧专业词库，供术语查询使用。</div>
+    <div class="mini" id="wmHint" style="margin-top:6px">${initialMeaning ? "释义已从词库或内置词典带出，可直接修改。" : ""}</div>
+  `);
+  const englishWord = /^[a-z][a-z'\- ]*$/i.test(String(wordText).trim());
+  const alreadyBilingual = /中文：/.test(initialMeaning) && /英文：/.test(initialMeaning);
+  if (englishWord && !alreadyBilingual) {
+    const hint = $("#wmHint");
+    if (hint) hint.textContent = "正在查询英文释义并翻译成中文…";
+    lookupDictionary(String(wordText).trim()).then(async (info) => {
+      if (!$("#wmMeaning")) return;
+      if (!info) {
+        if (hint) hint.textContent = "未查询到英文释义，可手动填写。";
+        return;
+      }
+      const box = $("#wmMeaning");
+      const initialTrim = String(initialMeaning || "").trim();
+      if (box.value.trim() && box.value.trim() !== initialTrim) return;
+      const en = (info.meaning || "").trim();
+      let zh = /[\u4e00-\u9fff]/.test(initialMeaning) ? initialTrim.replace(/^中文：/, "").trim() : "";
+      if (!zh && en) {
+        if (hint) hint.textContent = "已查询到英文释义，正在翻译成中文…";
+        zh = await translateBetween(en, "en", "zh-CN");
+      }
+      const combined = combineMeaning(zh, en);
+      if (combined) box.value = combined;
+      if (!$("#wmPhonetic").value && info.phonetic) $("#wmPhonetic").value = info.phonetic;
+      if (!$("#wmPos").value && info.pos) $("#wmPos").value = info.pos;
+      if (hint) {
+        hint.textContent = zh && en
+          ? "已生成中文＋英文释义，可直接修改后保存。"
+          : (en ? "已带出英文释义，中文翻译暂不可用，可手动补充。" : "未查询到英文释义，可手动填写。");
+      }
+    });
+  }
+}
+function addWordDirect(word, meaning, phonetic = "", pos = "", example = "", sessionId = null) {
+  word = String(word || "").trim();
+  if (!word) return null;
+  let w = state.words.find((x) => x.word.toLowerCase() === word.toLowerCase());
+  if (w) {
+    if (meaning && !w.meaning) w.meaning = meaning;
+    if (phonetic && !w.phonetic) w.phonetic = phonetic;
+    if (pos && !w.pos) w.pos = pos;
+    if (example && !w.example) w.example = example;
+    return w;
+  }
+  w = {
+    id: uid(), word, meaning: meaning || "", phonetic: phonetic || "", pos: pos || "",
+    example: example || "", sessionId: sessionId || (currentSession() ? currentSession().id : null),
+    createdAt: nowISO(), srs: { level: 0, due: nowISO(), reviews: 0 }
+  };
+  state.words.unshift(w);
+  saveState();
+  return w;
+}
+function saveWordFromModal(editId, lineId) {
+  const word = ($("#wmWord").value || "").trim();
+  if (!word) { toast("请输入单词", "warn"); return; }
+  const data = {
+    word,
+    phonetic: ($("#wmPhonetic").value || "").trim(),
+    pos: ($("#wmPos").value || "").trim(),
+    meaning: ($("#wmMeaning").value || "").trim(),
+    example: ($("#wmExample").value || "").trim()
+  };
+  let w = editId ? state.words.find((x) => x.id === editId) : state.words.find((x) => x.word.toLowerCase() === word.toLowerCase());
+  if (w) Object.assign(w, data);
+  else {
+    w = addWordDirect(word, data.meaning, data.phonetic, data.pos, data.example, currentSession() ? currentSession().id : null);
+  }
+  if (lineId) {
+    const line = findLine(lineId);
+    if (line) line.flagged = true;
+  }
+  saveStateNow();
+  closeModal();
+  renderAll();
+  toast("已保存到生词本：" + word, "ok");
+}
+function saveWordToDict(lineId) {
+  const word = ($("#wmWord").value || "").trim();
+  if (!word) { toast("请输入单词", "warn"); return; }
+  const meaning = ($("#wmMeaning").value || "").trim();
+  const sel = $("#wmDict") ? $("#wmDict").value : "__new__";
+  let dict = null;
+  if (sel === "__new__") {
+    const name = ($("#wmDictName") ? $("#wmDictName").value : "").trim()
+      || ($("#dictName") ? $("#dictName").value : "").trim()
+      || "课件专业词库";
+    dict = state.dicts.find((d) => String(d.name || "").trim().toLowerCase() === name.toLowerCase()) || null;
+    if (!dict) {
+      dict = { id: uid(), name, words: [], createdAt: nowISO() };
+      state.dicts.unshift(dict);
+    }
+  } else {
+    dict = state.dicts.find((d) => d.id === sel) || state.dicts[0] || null;
+  }
+  if (!dict) {
+    dict = { id: uid(), name: "课件专业词库", words: [], createdAt: nowISO() };
+    state.dicts.unshift(dict);
+  }
+  if (!Array.isArray(dict.words)) dict.words = [];
+  const key = word.toLowerCase();
+  const hit = dict.words.find((x) => String(x && x.word || "").toLowerCase() === key);
+  if (hit) {
+    if (meaning) hit.meaning = meaning;
+  } else {
+    dict.words.push({ word, meaning: meaning || "待补充" });
+  }
+  if (lineId) {
+    const line = findLine(lineId);
+    if (line) line.flagged = true;
+  }
+  saveStateNow();
+  closeModal();
+  renderAll();
+  toast((hit ? "已更新词库词条：" : "已加入「" + dict.name + "」：") + word, "ok", 4000);
+}
+function deleteWordById(id) {
+  const w = state.words.find((x) => x.id === id);
+  if (!w) return;
+  if (!confirm("确定从生词本删除“" + w.word + "”吗？")) return;
+  state.words = state.words.filter((x) => x.id !== id);
+  saveStateNow();
+  closeModal();
+  renderAll();
+  toast("已删除", "ok");
+}
+function glossaryLookup(word) {
+  const key = String(word || "").toLowerCase();
+  if (!key) return null;
+  for (const d of state.dicts) {
+    const hit = (d.words || []).find((x) => String(x.word || "").toLowerCase() === key);
+    if (hit && hit.meaning) return { meaning: hit.meaning, phonetic: "", pos: "", source: d.name };
+  }
+  const g = GLOSSARY[key];
+  return g ? { ...g } : null;
+}
+async function lookupDictionary(word) {
+  const key = String(word || "").trim();
+  if (!/^[a-z][a-z'\- ]*$/i.test(key)) return null;
+  try {
+    const arr = await getJSON("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(key), 6000);
+    if (!Array.isArray(arr) || !arr[0]) return null;
+    const entry = arr[0];
+    const phonetic = entry.phonetic || (entry.phonetics || []).map((p) => p.text).find(Boolean) || "";
+    const meaning = (entry.meanings || [])[0] || {};
+    const def = (meaning.definitions || [])[0] || {};
+    return { meaning: def.definition || "", phonetic, pos: meaning.partOfSpeech || "", example: def.example || "" };
+  } catch (e) { return null; }
+}
+
+/* ---------------- 录音 / 识别 ---------------- */
+function elapsedSeconds() {
+  return rec.active ? (performance.now() - rec.startedAt) / 1000 : rec.elapsed;
+}
+function setAsrHint(text, bad) {
+  const el = $("#asrHint");
+  if (!el) return;
+  el.textContent = text || "";
+  el.style.color = bad ? "#b42318" : "";
+}
+function renderAsrHint() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const mode = state.settings.asrMode;
+  if (mode === "off") { setAsrHint("已关闭实时识别，只保存录音；结束后可手动补录或连接转写服务。"); return; }
+  if (mode === "server") {
+    setAsrHint(service.asr ? "将只录音，结束后由后端自动转写。" : "未连接后端转写，本次仅保存录音。", !service.asr);
+    return;
+  }
+  if (!SR) {
+    setAsrHint(service.asr ? "当前浏览器不支持实时识别，可用录音 + 转写服务。可在文稿区手动补录。" : "当前浏览器不支持实时识别，可在文稿区手动补录或载入演示。", !service.asr);
+    return;
+  }
+  const langCode = $("#language") ? $("#language").value : "en-US";
+  setAsrHint("实时识别可用（" + (LANG_META[langCode] ? LANG_META[langCode].label : "当前语种") + "）。识别结果会自动断句并翻译。");
+}
+function startTimer() {
+  const el = $("#recordTimer");
+  clearInterval(rec.timer);
+  rec.timer = setInterval(() => {
+    if (el) el.textContent = fmtClock(elapsedSeconds());
+  }, 500);
+}
+function stopTimer() {
+  clearInterval(rec.timer); rec.timer = null;
+}
+async function startMeter(stream) {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    rec.audioCtx = new Ctx();
+    const source = rec.audioCtx.createMediaStreamSource(stream);
+    const analyser = rec.audioCtx.createAnalyser();
+    analyser.fftSize = 256;
+    source.connect(analyser);
+    const data = new Uint8Array(analyser.frequencyBinCount);
+    const bar = $("#levelBar");
+    const tick = () => {
+      if (!rec.active) return;
+      analyser.getByteFrequencyData(data);
+      let sum = 0;
+      for (let i = 0; i < data.length; i++) sum += data[i];
+      const level = Math.min(100, Math.round(sum / data.length * 1.6));
+      if (bar) bar.style.width = level + "%";
+      rec.raf = requestAnimationFrame(tick);
+    };
+    tick();
+  } catch (e) { /* 忽略音频可视化失败 */ }
+}
+function stopMeter() {
+  cancelAnimationFrame(rec.raf);
+  if (rec.audioCtx) { try { rec.audioCtx.close(); } catch (e) {} }
+  rec.audioCtx = null;
+  const bar = $("#levelBar"); if (bar) bar.style.width = "0%";
+}
+function startBrowserASR() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return;
+  if (rec.asrFailures >= 3) {
+    setAsrHint("实时识别连续失败，已改为只录音；结束后可用转写服务处理录音。", true);
+    return;
+  }
+  let r;
+  try { r = new SR(); } catch (e) { return; }
+  r.lang = ($("#language").value || "en-US");
+  r.continuous = true;
+  r.interimResults = true;
+  r.maxAlternatives = 1;
+  r.onstart = () => { setAsrHint("实时识别中 · " + (LANG_META[r.lang] ? LANG_META[r.lang].label : r.lang)); };
+  r.onresult = (e) => {
+    if (!rec.active) return;
+    let interim = "";
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const result = e.results[i];
+      const txt = (result[0] && result[0].transcript || "").trim();
+      if (result.isFinal) {
+        if (txt) addLine(txt, { t: elapsedSeconds() });
+      } else {
+        interim += txt + " ";
+      }
+    }
+    rec.interim = interim.trim();
+    const box = $("#interim");
+    if (box) box.textContent = rec.interim ? "… " + rec.interim : "";
+  };
+  r.onerror = (e) => {
+    if (!rec.active) return;
+    if (e.error === "no-speech" || e.error === "aborted") return;
+    rec.asrFailures++;
+    const map = {
+      "not-allowed": "麦克风权限被拒绝，请在地址栏允许麦克风。",
+      "service-not-allowed": "浏览器语音服务不可用：需 HTTPS/localhost，或当前网络限制。",
+      "network": "语音识别网络异常，可改用转写服务或手动补录。",
+      "language-not-supported": "该语种不被浏览器识别支持。",
+      "audio-capture": "未检测到麦克风。"
+    };
+    setAsrHint(map[e.error] || ("识别错误：" + e.error), true);
+    if (["not-allowed", "service-not-allowed", "language-not-supported", "audio-capture"].includes(e.error)) rec.stopAsr = true;
+  };
+  r.onend = () => {
+    rec.recognition = null;
+    const mode = state.settings.asrMode;
+    if (rec.active && !rec.stopAsr && (mode === "auto" || mode === "browser")) {
+      setTimeout(() => { if (rec.active) startBrowserASR(); }, 350);
+    }
+  };
+  try { r.start(); rec.recognition = r; }
+  catch (e) { rec.asrFailures++; }
+}
+function stopBrowserASR() {
+  rec.stopAsr = true;
+  if (rec.recognition) { try { rec.recognition.stop(); } catch (e) {} }
+  rec.recognition = null;
+  const box = $("#interim"); if (box) box.textContent = "";
+}
+function startMediaRecorder(stream) {
+  if (!window.MediaRecorder) return;
+  const types = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"];
+  const mime = types.find((t) => MediaRecorder.isTypeSupported(t)) || "";
+  try {
+    rec.mediaRecorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+    rec.chunks = [];
+    rec.mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size) rec.chunks.push(e.data); };
+    rec.mediaRecorder.start(1000);
+  } catch (e) { rec.mediaRecorder = null; }
+}
+function stopMediaRecorder() {
+  return new Promise((resolve) => {
+    const mr = rec.mediaRecorder;
+    if (!mr || mr.state === "inactive") { stopTracks(); resolve(null); return; }
+    mr.addEventListener("stop", () => {
+      const blob = rec.chunks.length ? new Blob(rec.chunks, { type: mr.mimeType || "audio/webm" }) : null;
+      rec.mediaRecorder = null;
+      stopTracks();
+      resolve(blob);
+    }, { once: true });
+    try { mr.stop(); } catch (e) { stopTracks(); resolve(null); }
+  });
+}
+function stopTracks() {
+  if (rec.stream) { try { rec.stream.getTracks().forEach((t) => t.stop()); } catch (e) {} }
+  rec.stream = null;
+}
+async function startRecording() {
+  if (rec.active) return;
+  let s = currentSession();
+  if (!s || s.status === "done") s = newSessionFromForm();
+  syncSessionFromForm();
+  $("#startBtn").disabled = true;
+  $("#recordState").innerHTML = '<span class="dot"></span>正在启动…';
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("当前浏览器不支持麦克风采集");
+    if (location.protocol === "file:") throw new Error("请通过 localhost 或 HTTPS 打开页面（浏览器禁止文件页面使用麦克风）");
+    rec.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+  } catch (e) {
+    $("#startBtn").disabled = false;
+    $("#recordState").textContent = "启动失败";
+    toast("无法启动麦克风：" + e.message, "error", 7000);
+    return;
+  }
+  rec.active = true;
+  rec.startedAt = performance.now();
+  rec.elapsed = 0;
+  rec.chunks = [];
+  rec.interim = "";
+  rec.asrFailures = 0;
+  rec.stopAsr = false;
+  startTimer();
+  startMeter(rec.stream);
+  startMediaRecorder(rec.stream);
+  const mode = state.settings.asrMode;
+  if (mode === "auto" || mode === "browser") startBrowserASR();
+  else if (mode === "server") setAsrHint(service.asr ? "正在录音，结束后由已连接的转写服务自动转写。" : "未连接转写服务，本次仅录音。", !service.asr);
+  else setAsrHint("正在录音（未开启实时识别）。");
+  $("#startBtn").disabled = true;
+  $("#stopBtn").disabled = false;
+  $("#recordState").innerHTML = '<span class="dot"></span>录音中';
+  $("#liveStatus").textContent = "课堂记录中";
+  toast("开始录音", "ok");
+}
+async function stopRecording() {
+  const s = currentSession();
+  if (!rec.active) {
+    if (!s || s.status !== "draft" || !s.lines.length) return;
+    s.status = "done";
+    s.endedAt = nowISO();
+    saveStateNow();
+    renderAll();
+    toast("课堂已归档，可在“AI 课后复盘”中查看", "ok", 4000);
+    return;
+  }
+  rec.elapsed = (performance.now() - rec.startedAt) / 1000;
+  rec.active = false;
+  stopTimer();
+  stopMeter();
+  stopBrowserASR();
+  $("#startBtn").disabled = false;
+  $("#stopBtn").disabled = true;
+  $("#recordState").textContent = "正在保存…";
+  const blob = await stopMediaRecorder();
+  if (!s) return;
+  s.duration = Math.round(rec.elapsed);
+  s.endedAt = nowISO();
+  s.status = "done";
+  if (blob && blob.size > 0) {
+    try { await idbPut(s.id, blob); s.audio = true; }
+    catch (e) { toast("录音保存失败：" + e.message + "（文稿仍会保留）", "warn", 6000); }
+  }
+  saveStateNow();
+  renderAll();
+  $("#recordState").textContent = "课程已结束";
+  $("#liveStatus").textContent = "记录已结束";
+  $("#recordTimer").textContent = fmtClock(rec.elapsed);
+  toast("课程已归档", "ok");
+  if (s.audio && !s.lines.length && (cloudAsrReady() || (service.connected && service.asr))) {
+    toast("检测到后端转写服务，正在转写录音…", "ok", 4000);
+    transcribeSession(s.id, true);
+  }
+}
+function blobToDataURL(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ""));
+    reader.onerror = () => reject(reader.error || new Error("读取音频失败"));
+    reader.readAsDataURL(blob);
+  });
+}
+function audioMimeFor(blob, file) {
+  let type = String((blob && blob.type) || "").split(";")[0];
+  if (type && type !== "application/octet-stream") return type;
+  const ext = String((file && file.name) || "").split(".").pop().toLowerCase();
+  const map = { mp3: "audio/mpeg", wav: "audio/wav", m4a: "audio/mp4", mp4: "audio/mp4", aac: "audio/aac", ogg: "audio/ogg", opus: "audio/opus", webm: "audio/webm", flac: "audio/flac", amr: "audio/amr", wma: "audio/x-ms-wma" };
+  return map[ext] || "audio/wav";
+}
+function cloudAsrEndpoint(cfg) {
+  const conf = cfg || state.settings;
+  const proxy = String(conf.asrProxy || "").trim();
+  if (proxy) return proxy;
+  let base = String(conf.asrApiBase || "").trim().replace(/\/+$/, "");
+  if (/\/chat\/completions$/i.test(base)) return base;
+  return base + "/chat/completions";
+}
+async function cloudTranscribe(blob, language, file, cfg) {
+  const conf = cfg || state.settings;
+  if (!cloudAsrReady(conf)) throw new Error("尚未配置云端转写接口");
+  const mime = audioMimeFor(blob, file);
+  const typed = new Blob([blob], { type: mime });
+  const dataUrl = await blobToDataURL(typed);
+  if (dataUrl.length > 10 * 1024 * 1024) {
+    throw new Error("音频 Base64 后超过 10MB，请截取 5 分钟以内或压缩后再试");
+  }
+  const headers = { "Content-Type": "application/json" };
+  if (conf.asrKey) headers.Authorization = "Bearer " + conf.asrKey;
+  const body = {
+    model: conf.asrModel,
+    messages: [{ role: "user", content: [{ type: "input_audio", input_audio: { data: dataUrl } }] }],
+    stream: false,
+    asr_options: { language, enable_itn: true }
+  };
+  let res;
+  try {
+    res = await fetchWithTimeout(cloudAsrEndpoint(conf), {
+      method: "POST", headers, body: JSON.stringify(body)
+    }, 120000);
+  } catch (e) {
+    if (e && e.name === "AbortError") throw new Error("云端转写请求超时");
+    throw new Error("无法连接云端接口（可能是 CORS 跨域、网络或代理问题）");
+  }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error((data.error && data.error.message) || data.message || ("HTTP " + res.status));
+  let text = "";
+  const message = data.choices && data.choices[0] && data.choices[0].message;
+  if (message) {
+    if (typeof message.content === "string") text = message.content;
+    else if (Array.isArray(message.content)) text = message.content.map((x) => String((x && (x.text || x.content)) || "")).join("");
+  }
+  if (!text && typeof data.text === "string") text = data.text;
+  if (!text && Array.isArray(data.segments)) text = data.segments.map((x) => String((x && x.text) || "")).join(" ");
+  return { text: String(text || "").trim(), seconds: Number((data.usage && data.usage.seconds) || data.duration) || 0 };
+}
+function cloudTextToLines(text, seconds) {
+  const clean = String(text || "").trim();
+  if (!clean) return [];
+  const parts = clean.match(/[^.!?。！？\n]+[.!?。！？]?/g) || [clean];
+  const total = parts.reduce((n, p) => n + p.length, 0) || 1;
+  let acc = 0;
+  return parts.map((p) => {
+    const original = p.trim();
+    const t = seconds ? Math.round((seconds * acc) / total) : null;
+    acc += p.length;
+    return { id: uid(), speaker: "课堂语音", original, translation: "", t, trState: "", flagged: false };
+  }).filter((x) => x.original);
+}
+function makeSilenceWav() {
+  const rate = 16000, seconds = 0.5, samples = Math.floor(rate * seconds);
+  const dataSize = samples * 2;
+  const buffer = new ArrayBuffer(44 + dataSize);
+  const view = new DataView(buffer);
+  const write = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+  write(0, "RIFF");
+  view.setUint32(4, 36 + dataSize, true);
+  write(8, "WAVE");
+  write(12, "fmt ");
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, rate, true);
+  view.setUint32(28, rate * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  write(36, "data");
+  view.setUint32(40, dataSize, true);
+  return new Blob([buffer], { type: "audio/wav" });
+}
+function applyPreset() {
+  const p = window.__ZHIZAI_PRESET__;
+  if (!p || typeof p !== "object") return;
+  ["asrApiBase", "asrModel", "asrKey", "asrProxy"].forEach((k) => {
+    if (typeof p[k] === "string") state.settings[k] = p[k];
+  });
+  saveStateNow();
+}
+function exportShareHtml() {
+  closeModal();
+  const clone = document.documentElement.cloneNode(true);
+  const preset = document.createElement("script");
+  const data = {
+    asrApiBase: state.settings.asrApiBase,
+    asrModel: state.settings.asrModel,
+    asrKey: state.settings.asrKey,
+    asrProxy: state.settings.asrProxy
+  };
+  preset.textContent = "window.__ZHIZAI_PRESET__=" + JSON.stringify(data).replace(/</g, "\\u003c") + ";";
+  const mainScript = clone.querySelector("body > script");
+  if (mainScript && mainScript.parentNode) mainScript.parentNode.insertBefore(preset, mainScript);
+  else clone.querySelector("head").appendChild(preset);
+  const html = "<!doctype html>\n" + clone.outerHTML;
+  download(html, "智在记录_分享版.html", "text/html;charset=utf-8");
+  toast("已生成分享版 HTML（含当前云端配置）", "ok", 5000);
+}
+async function transcribeSession(sessionId, replace, file) {
+  const s = state.sessions.find((x) => x.id === sessionId);
+  if (!s) return;
+  const useCloud = cloudAsrReady();
+  if (!useCloud && (!service.connected || !service.asr)) {
+    toast("未连接后端转写服务：请双击“启动.bat”并填写阿里云百炼 Key。", "warn", 7000);
+    return;
+  }
+  let payload = file;
+  if (!payload) {
+    try {
+      const stored = await idbGet(s.id);
+      if (!stored || !stored.blob) { toast("没有找到这节课的录音，请先导入音频文件", "warn"); return; }
+      payload = stored.blob;
+    } catch (e) { toast("读取录音失败：" + e.message, "error"); return; }
+  }
+  if (file) {
+    try { await idbPut(s.id, payload); s.audio = true; } catch (e) { /* 录音保存失败不影响转写 */ }
+  }
+  const status = $("#interim");
+  if (status) status.textContent = useCloud ? "正在调用云端转写，请稍候…" : "正在上传到后端转写，请稍候…";
+  $("#liveStatus").textContent = "转写中…";
+  try {
+    let lines = [];
+    let duration = 0;
+    if (useCloud) {
+      const result = await cloudTranscribe(payload, LANG_META[s.language].code, file);
+      lines = cloudTextToLines(result.text, result.seconds);
+      duration = result.seconds;
+      if (!lines.length) throw new Error("云端没有返回识别文字");
+    } else {
+      const fd = new FormData();
+      fd.append("file", payload, file ? file.name : ("recording-" + s.id + ".webm"));
+      fd.append("language", LANG_META[s.language].code);
+      const res = await fetchWithTimeout(apiUrl("/api/transcribe"), { method: "POST", body: fd }, 30 * 60 * 1000);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.detail || data.error || ("HTTP " + res.status));
+      const segments = Array.isArray(data.segments) ? data.segments : [];
+      if (!segments.length) throw new Error("没有识别到语音内容");
+      lines = segments.map((seg) => ({
+        id: uid(), speaker: seg.speaker || "课堂语音", original: String(seg.text || "").trim(),
+        translation: "", t: Number(seg.start) || 0, trState: "", flagged: false
+      })).filter((x) => x.original);
+      duration = Number(data.duration) || 0;
+    }
+    if (replace) s.lines = [];
+    s.lines.push(...lines);
+    s.status = "done";
+    s.endedAt = s.endedAt || nowISO();
+    if (duration) s.duration = Math.round(duration);
+    s.audio = true;
+    if (!s.name || s.name === "未命名课程") s.name = "课堂录音 " + new Date().toLocaleString("zh-CN");
+    saveStateNow();
+    renderAll();
+    toast((useCloud ? "云端转写完成" : "转写完成") + "，共 " + s.lines.length + " 句", "ok");
+    if (state.settings.autoTranslate) {
+      for (const line of s.lines) {
+        if (!line.translation) enqueueTranslate(line);
+        await sleep(30);
+      }
+    }
+  } catch (e) {
+    toast("转写失败：" + e.message, "error", 9000);
+  } finally {
+    if (status) status.textContent = "";
+    $("#liveStatus").textContent = "等待输入";
+  }
+}
+async function handleAudioImport(file) {
+  if (!file) return;
+  if (!cloudAsrReady() && (!service.connected || !service.asr)) {
+    toast("未连接后端转写服务：请双击“启动.bat”并填写阿里云百炼 Key。", "warn", 7000);
+    return;
+  }
+  let s = newSessionFromForm();
+  s.name = file.name.replace(/\.[^.]+$/, "") || "导入的课堂录音";
+  s.status = "done";
+  s.endedAt = nowISO();
+  saveStateNow();
+  renderAll();
+  go("classroom");
+  await transcribeSession(s.id, true, file);
+}
+async function retranscribeCurrent() {
+  const s = currentSession();
+  if (!s) { toast("当前没有课程记录", "warn"); return; }
+  if (!cloudAsrReady() && (!service.connected || !service.asr)) { toast("未连接后端转写服务：请双击“启动.bat”并填写阿里云百炼 Key。", "warn", 7000); return; }
+  let hasAudio = s.audio;
+  if (!hasAudio) {
+    try { hasAudio = !!(await idbGet(s.id)); } catch (e) {}
+  }
+  if (hasAudio) {
+    if (s.lines.length && !confirm("重新转写会替换当前 " + s.lines.length + " 句文稿，是否继续？")) return;
+    await transcribeSession(s.id, true);
+  } else {
+    toast("这节课没有录音，请通过“导入音频/视频转写”选择文件", "warn", 6000);
+  }
+}
+
+/* ---------------- 播放 ---------------- */
+function getPlayer() {
+  if (!audioPlayer) {
+    audioPlayer = new Audio();
+    audioPlayer.preload = "auto";
+  }
+  return audioPlayer;
+}
+async function ensureAudioUrl(sessionId) {
+  if (audioCache.has(sessionId)) return audioCache.get(sessionId);
+  try {
+    const stored = await idbGet(sessionId);
+    if (!stored || !stored.blob) return null;
+    const url = URL.createObjectURL(stored.blob);
+    audioCache.set(sessionId, url);
+    return url;
+  } catch (e) { return null; }
+}
+async function playRange(sessionId, start, end, rate = 1, loops = 1) {
+  const url = await ensureAudioUrl(sessionId);
+  if (!url) return false;
+  const audio = getPlayer();
+  if (audioStopHandler) { audio.removeEventListener("timeupdate", audioStopHandler); audioStopHandler = null; }
+  for (let i = 0; i < loops; i++) {
+    await new Promise((resolve) => {
+      let done = false;
+      const finish = () => { if (done) return; done = true; audio.removeEventListener("timeupdate", onTime); audio.removeEventListener("ended", finish); resolve(); };
+      const onTime = () => { if (end && audio.currentTime >= end) { audio.pause(); finish(); } };
+      audioStopHandler = onTime;
+      audio.src = url;
+      audio.playbackRate = rate;
+      try { audio.currentTime = Math.max(0, start || 0); } catch (e) {}
+      audio.addEventListener("timeupdate", onTime);
+      audio.addEventListener("ended", finish);
+      audio.play().catch(() => finish());
+    });
+    if (i < loops - 1) await sleep(250);
+  }
+  return true;
+}
+async function playLineById(id, loops = 1, slow = false) {
+  const s = state.sessions.find((x) => x.lines.some((l) => l.id === id)) || currentSession();
+  if (!s) return;
+  const line = s.lines.find((l) => l.id === id);
+  if (!line) return;
+  const idx = s.lines.findIndex((l) => l.id === id);
+  const next = s.lines[idx + 1];
+  const end = next && next.t !== null ? next.t : (line.t !== null ? line.t + Math.max(4, line.original.split(/\s+/).length * 0.45) : 0);
+  if (s.audio) {
+    const ok = await playRange(s.id, line.t || 0, end, slow ? 0.75 : 1, loops);
+    if (ok) return;
+  }
+  speakText(line.original, { loops, rate: slow ? 0.75 : state.settings.ttsRate, lang: s.language });
+}
+function speakText(text, opts = {}) {
+  if (!("speechSynthesis" in window)) { toast("当前浏览器不支持语音播放", "warn"); return; }
+  const s = currentSession() || practiceSession();
+  const lang = opts.lang ? LANG_META[opts.lang].tts : (s ? LANG_META[s.language].tts : "en-US");
+  const loops = Math.max(1, opts.loops || 1);
+  const rate = opts.rate || state.settings.ttsRate || 1;
+  speechSynthesis.cancel();
+  let i = 0;
+  const speakOnce = () => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang;
+    u.rate = rate;
+    const voices = speechSynthesis.getVoices();
+    const voice = voices.find((v) => v.lang === lang) || voices.find((v) => v.lang && v.lang.slice(0, 2) === lang.slice(0, 2));
+    if (voice) u.voice = voice;
+    u.onend = () => { i++; if (i < loops) setTimeout(speakOnce, 300); };
+    speechSynthesis.speak(u);
+  };
+  speakOnce();
+}
+
+/* ---------------- 生词 / 复习 ---------------- */
+function isDue(w) {
+  if (!w.srs || !w.srs.due) return true;
+  const t = new Date(w.srs.due).getTime();
+  return isNaN(t) || t <= Date.now();
+}
+function renderVocab() {
+  const box = $("#vocabList");
+  if (!box) return;
+  const q = ($("#vocabSearch").value || "").toLowerCase().trim();
+  const filter = $("#vocabFilter").value;
+  let arr = state.words.slice().sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  if (filter === "due") arr = arr.filter(isDue);
+  if (filter === "mastered") arr = arr.filter((w) => w.srs.level >= 4);
+  if (q) arr = arr.filter((w) => (w.word + " " + w.meaning + " " + w.example).toLowerCase().includes(q));
+  $("#vocabTotal").textContent = state.words.length;
+  $("#vocabDue").textContent = state.words.filter(isDue).length;
+  $("#vocabMastered").textContent = state.words.filter((w) => w.srs.level >= 4).length;
+  const due = state.words.filter(isDue).length;
+  const badge = $("#navDue");
+  if (badge) { badge.hidden = !due; badge.textContent = due; }
+  if (!arr.length) {
+    box.innerHTML = '<div class="empty">' + (state.words.length ? "没有匹配的生词。" : "暂无生词。课堂中点击“标记生词”，或手动添加。") + "</div>";
+    return;
+  }
+  box.innerHTML = arr.map((w) => `
+    <div class="listitem">
+      <div class="row between">
+        <div><b style="font-size:15px">${esc(w.word)}</b> <span class="mini">${esc(w.phonetic || "")}</span> ${w.pos ? `<span class="pill gray">${esc(w.pos)}</span>` : ""}</div>
+        <div class="actions">
+          <span class="pill ${w.srs.level >= 4 ? "green" : (isDue(w) ? "orange" : "gray")}">${w.srs.level >= 4 ? "已掌握" : (isDue(w) ? "待复习" : "下次 " + fmtDate(w.srs.due))}</span>
+          <button class="btn tiny" data-act="speak-word" data-word="${escAttr(w.word)}">🔊</button>
+          <button class="btn tiny" data-act="edit-word" data-id="${w.id}">编辑</button>
+          <button class="btn tiny" data-act="delete-word" data-id="${w.id}">删除</button>
+        </div>
+      </div>
+      <div class="meaning" style="margin-top:4px">${esc(w.meaning || "暂无释义")}</div>
+      ${w.example ? `<div class="mini" style="margin-top:3px">${esc(w.example)}</div>` : ""}
+    </div>`).join("");
+}
+function openReview() {
+  const due = state.words.filter(isDue);
+  let queue = due.length ? due : state.words.slice().sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt)).slice(0, 20);
+  if (!queue.length) { toast("生词本还是空的，先在课堂中标记几个生词吧", "warn"); return; }
+  reviewState = { queue, i: 0, flipped: false, remembered: 0 };
+  renderReviewCard();
+}
+function renderReviewCard() {
+  if (!reviewState) return;
+  const w = reviewState.queue[reviewState.i];
+  if (!w) {
+    openModal(`<h3>复习完成</h3><p class="muted">本轮共复习 ${reviewState.queue.length} 个生词。</p><div class="actions"><button class="btn" data-act="close-modal">完成</button></div>`);
+    renderVocab();
+    return;
+  }
+  const pct = Math.round((reviewState.i / reviewState.queue.length) * 100);
+  openModal(`
+    <div class="row between"><span class="pill">第 ${reviewState.i + 1} / ${reviewState.queue.length} 个</span><span class="mini">${isDue(w) ? "到期复习" : "巩固练习"}</span></div>
+    <div class="progress" style="margin-top:10px"><span style="width:${pct}%"></span></div>
+    <div class="review-word">${esc(w.word)}</div>
+    <div class="review-meta">${esc(w.phonetic || "")} ${w.pos ? " · " + esc(w.pos) : ""}</div>
+    ${reviewState.flipped ? `
+      <div class="review-answer">${esc(w.meaning || "（暂无释义）")}</div>
+      ${w.example ? `<p class="mini center">${esc(w.example)}</p>` : ""}
+      <div class="review-actions">
+        <button class="btn danger" data-act="review-rate" data-rate="forgot">忘记</button>
+        <button class="btn secondary" data-act="review-rate" data-rate="fuzzy">模糊</button>
+        <button class="btn" data-act="review-rate" data-rate="good">记得</button>
+        <button class="btn green" data-act="review-rate" data-rate="easy">简单</button>
+      </div>` : `
+      <div class="notice blue center" style="margin-top:18px">先在心里回忆它的意思，再显示答案。</div>
+      <div class="actions" style="justify-content:center;margin-top:8px">
+        <button class="btn" data-act="review-flip">显示答案</button>
+        <button class="btn secondary" data-act="speak-word" data-word="${escAttr(w.word)}">🔊 听发音</button>
+      </div>`}
+    <div class="mini center" style="margin-top:14px">复习进度会按“忘记 / 模糊 / 记得 / 简单”调整下次出现时间。</div>
+  `);
+}
+function rateReview(rate) {
+  if (!reviewState) return;
+  const w = reviewState.queue[reviewState.i];
+  if (!w) return;
+  const now = Date.now();
+  if (rate === "forgot") { w.srs.level = 0; w.srs.due = new Date(now + 10 * 60 * 1000).toISOString(); }
+  else if (rate === "fuzzy") { w.srs.level = Math.max(0, w.srs.level - 1); w.srs.due = new Date(now + 24 * 3600 * 1000).toISOString(); }
+  else if (rate === "good") { w.srs.level = Math.min(5, w.srs.level + 1); w.srs.due = new Date(now + 3 * 24 * 3600 * 1000).toISOString(); }
+  else { w.srs.level = Math.min(5, w.srs.level + 2); w.srs.due = new Date(now + 7 * 24 * 3600 * 1000).toISOString(); }
+  w.srs.reviews = (w.srs.reviews || 0) + 1;
+  w.srs.last = nowISO();
+  reviewState.i++;
+  reviewState.flipped = false;
+  saveStateNow();
+  renderReviewCard();
+  renderVocab();
+}
+
+/* ---------------- 课件 / 词库 ---------------- */
+function materialKind(file) {
+  const ext = String(file.name || "").split(".").pop().toLowerCase();
+  if ((file.type || "").startsWith("image/")) return "image";
+  if (ext === "pdf") return "pdf";
+  if (ext === "pptx") return "pptx";
+  if (ext === "docx") return "docx";
+  if (ext === "txt" || ext === "md" || ext === "csv") return "text";
+  if (ext === "ppt" || ext === "doc") return "legacy";
+  return "other";
+}
+const MATERIAL_KIND_LABEL = { image: "图片", pdf: "PDF", pptx: "PPT", docx: "Word", text: "文本", legacy: "旧版 Office", other: "文件" };
+async function handleMaterialFiles(files) {
+  const list = Array.from(files || []);
+  if (!list.length) return;
+  let extracted = 0;
+  for (const file of list) {
+    const m = {
+      id: uid(), name: file.name, size: file.size, type: file.type || "",
+      date: nowISO(), kind: materialKind(file), ocr: "", ocrState: "", error: "", progress: ""
+    };
+    state.materials.unshift(m);
+    saveStateNow();
+    renderMaterials();
+    await extractMaterial(m, file);
+    if (m.ocr) extracted++;
+  }
+  toast("已导入 " + list.length + " 个课件" + (extracted ? "，成功提取 " + extracted + " 个" : ""), extracted ? "ok" : "warn", 5000);
+}
+async function extractMaterial(m, file) {
+  const kind = m.kind || materialKind(file);
+  m.kind = kind;
+  if (file.size > 50 * 1024 * 1024) {
+    m.ocrState = "error";
+    m.error = "文件超过 50MB，建议拆分后导入";
+    saveStateNow(); renderMaterials(); return;
+  }
+  if (kind === "image" && !state.settings.ocr) {
+    m.ocrState = "off";
+    m.error = "图片 OCR 已关闭，可在设置中开启后重新导入";
+    saveStateNow(); renderMaterials(); return;
+  }
+  m.ocrState = "loading";
+  m.error = "";
+  m.progress = kind === "image" ? "准备识别…" : "准备解析…";
+  renderMaterials();
+  try {
+    let text = "";
+    if (kind === "image") text = await extractImageText(m, file);
+    else if (kind === "pdf") text = await extractPdfText(m, file);
+    else if (kind === "pptx") text = await extractPptxText(m, file);
+    else if (kind === "docx") text = await extractDocxText(m, file);
+    else if (kind === "text") text = await file.text();
+    else if (kind === "legacy") throw new Error("旧版 .ppt/.doc 暂不支持，请另存为 .pptx/.docx 或截图导入");
+    else throw new Error("暂不支持该格式，可截图后作为图片导入");
+    text = String(text || "").trim();
+    if (!text) {
+      throw new Error(kind === "pdf"
+        ? "PDF 未提取到文字，可能是扫描版；可截图后 OCR，或点“粘贴文字”手动补充"
+        : "未提取到文字，可点“粘贴文字”手动补充");
+    }
+    m.ocr = text.slice(0, 12000);
+    m.ocrState = "done";
+    m.progress = "";
+    saveStateNow();
+    renderMaterials();
+    toast("已提取「" + m.name + "」" + m.ocr.length + " 字", "ok", 4000);
+  } catch (e) {
+    m.ocrState = "error";
+    m.error = e.message;
+    m.progress = "";
+    saveStateNow();
+    renderMaterials();
+    toast("「" + m.name + "」处理失败：" + e.message, "error", 8000);
+  }
+}
+async function extractImageText(m, file) {
+  await loadTesseract();
+  const lang = OCR_LANG[currentSession() ? currentSession().language : "en-US"] || "eng";
+  let last = -1;
+  const result = await window.Tesseract.recognize(file, lang, {
+    logger: (info) => {
+      if (info.status === "recognizing text" && info.progress) {
+        const pct = Math.round(info.progress * 100);
+        if (pct !== last) {
+          last = pct;
+          m.progress = "OCR 识别中 " + pct + "%";
+          renderMaterials();
+        }
+      }
+    }
+  });
+  return result.data.text || "";
+}
+async function extractPdfText(m, file) {
+  const pdfjs = await loadPdfJs();
+  const data = await file.arrayBuffer();
+  const pdf = await pdfjs.getDocument({ data }).promise;
+  const pages = [];
+  for (let i = 1; i <= pdf.numPages; i++) {
+    m.progress = "解析 PDF 第 " + i + "/" + pdf.numPages + " 页…";
+    renderMaterials();
+    const page = await pdf.getPage(i);
+    const content = await page.getTextContent();
+    let text = "";
+    content.items.forEach((item) => {
+      text += (item.str || "") + (item.hasEOL ? "\n" : " ");
+    });
+    pages.push(text.trim());
+    if (pages.join("\n").length > 12000) break;
+  }
+  return pages.join("\n\n");
+}
+async function extractPptxText(m, file) {
+  const JSZip = await loadJSZip();
+  const zip = await JSZip.loadAsync(await file.arrayBuffer());
+  const names = Object.keys(zip.files)
+    .filter((n) => /^ppt\/slides\/slide\d+\.xml$/.test(n))
+    .sort((a, b) => Number((a.match(/(\d+)/) || [0, 0])[1]) - Number((b.match(/(\d+)/) || [0, 0])[1]));
+  if (!names.length) throw new Error("PPTX 中没有找到幻灯片内容");
+  const parts = [];
+  for (let i = 0; i < names.length; i++) {
+    m.progress = "解析 PPT 第 " + (i + 1) + "/" + names.length + " 页…";
+    renderMaterials();
+    const xml = await zip.file(names[i]).async("string");
+    const texts = Array.from(xml.matchAll(/<a:t[^>]*>([\s\S]*?)<\/a:t>/g)).map((x) => decodeHTML(x[1]));
+    if (texts.length) parts.push("【第 " + (i + 1) + " 页】\n" + texts.join("\n"));
+    if (parts.join("\n").length > 12000) break;
+  }
+  return parts.join("\n\n");
+}
+async function extractDocxText(m, file) {
+  const JSZip = await loadJSZip();
+  const zip = await JSZip.loadAsync(await file.arrayBuffer());
+  const entry = zip.file("word/document.xml");
+  if (!entry) throw new Error("DOCX 中没有找到正文内容");
+  m.progress = "解析 Word 文档…";
+  renderMaterials();
+  let xml = await entry.async("string");
+  xml = xml.replace(/<w:tab[^>]*\/>/g, "\t").replace(/<w:br[^>]*\/>/g, "\n").replace(/<\/w:p>/g, "\n");
+  return decodeHTML(xml.replace(/<[^>]+>/g, "")).replace(/\n{3,}/g, "\n\n");
+}
+const OCR_LANG = { "en-US": "eng", "ja-JP": "jpn", "ko-KR": "kor", "fr-FR": "fra", "de-DE": "deu" };
+function loadTesseract() {
+  if (window.Tesseract) return Promise.resolve();
+  if (tesseractPromise) return tesseractPromise;
+  tesseractPromise = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+    s.onload = () => resolve();
+    s.onerror = () => { tesseractPromise = null; reject(new Error("无法加载 OCR 引擎，请检查网络")); };
+    document.head.appendChild(s);
+  });
+  return tesseractPromise;
+}
+function loadScriptSrc(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = () => resolve();
+    s.onerror = () => { s.remove(); reject(new Error("script load failed")); };
+    document.head.appendChild(s);
+  });
+}
+let pdfjsPromise = null;
+async function loadPdfJs() {
+  if (window.pdfjsLib) return window.pdfjsLib;
+  if (pdfjsPromise) return pdfjsPromise;
+  const bases = [
+    "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/",
+    "https://unpkg.com/pdfjs-dist@3.11.174/build/",
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/",
+    "https://cdn.bootcdn.net/ajax/libs/pdf.js/3.11.174/",
+    "https://cdn.staticfile.net/pdf.js/3.11.174/"
+  ];
+  pdfjsPromise = (async () => {
+    for (const base of bases) {
+      try {
+        await loadScriptSrc(base + "pdf.min.js");
+        if (window.pdfjsLib) {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = base + "pdf.worker.min.js";
+          return window.pdfjsLib;
+        }
+      } catch (e) { /* 尝试下一个 CDN */ }
+    }
+    pdfjsPromise = null;
+    throw new Error("无法加载 PDF 解析库，请检查网络");
+  })();
+  return pdfjsPromise;
+}
+let jszipPromise = null;
+async function loadJSZip() {
+  if (window.JSZip) return window.JSZip;
+  if (jszipPromise) return jszipPromise;
+  const urls = [
+    "https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js",
+    "https://unpkg.com/jszip@3.10.1/dist/jszip.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js",
+    "https://cdn.bootcdn.net/ajax/libs/jszip/3.10.1/jszip.min.js",
+    "https://cdn.staticfile.net/jszip/3.10.1/jszip.min.js"
+  ];
+  jszipPromise = (async () => {
+    for (const url of urls) {
+      try {
+        await loadScriptSrc(url);
+        if (window.JSZip) return window.JSZip;
+      } catch (e) { /* 尝试下一个 CDN */ }
+    }
+    jszipPromise = null;
+    throw new Error("无法加载 Office 解析库，请检查网络");
+  })();
+  return jszipPromise;
+}
+function openMaterialPaste(id) {
+  const m = state.materials.find((x) => x.id === id);
+  if (!m) return;
+  openModal(`
+    <h3>粘贴文字 · ${esc(m.name)}</h3>
+    <p class="mini">扫描版 PDF、旧版 PPT 或解析失败时，可以直接把课件文字粘贴到这里。</p>
+    <div class="field"><label for="mpText">课件文字</label><textarea id="mpText" rows="10" placeholder="粘贴课件中的文字…">${esc(m.ocr || "")}</textarea></div>
+    <div class="actions"><button class="btn" data-act="material-paste-save" data-id="${m.id}">保存文字</button><button class="btn secondary" data-act="close-modal">取消</button></div>
+  `, true);
+}
+function saveMaterialPaste(id) {
+  const m = state.materials.find((x) => x.id === id);
+  if (!m) return;
+  const text = ($("#mpText").value || "").trim();
+  if (!text) { toast("请先粘贴文字", "warn"); return; }
+  m.ocr = text.slice(0, 12000);
+  m.ocrState = "done";
+  m.error = "";
+  m.progress = "";
+  saveStateNow();
+  closeModal();
+  renderMaterials();
+  toast("已保存课件文字", "ok");
+}
+function renderMaterials() {
+  const box = $("#fileList");
+  if (!box) return;
+  if (!state.materials.length) {
+    box.innerHTML = '<div class="empty" style="padding:16px">还没有课件记录。</div>';
+  } else {
+    box.innerHTML = state.materials.map((m) => {
+      const kindLabel = MATERIAL_KIND_LABEL[m.kind] || "文件";
+      const status = m.ocrState === "loading"
+        ? (m.progress || "处理中…")
+        : (m.ocr ? (m.kind === "image" ? "已识别 " : "已提取 ") + m.ocr.length + " 字" : (m.error || ""));
+      const statusColor = m.ocrState === "error" || m.ocrState === "unsupported" || m.ocrState === "off" ? "#b42318" : "";
+      return `
+      <div class="listitem">
+        <div class="row between">
+          <div style="min-width:0;flex:1;margin-right:12px"><b style="word-break:break-all">${esc(m.name)}</b>
+            <div class="mini">${fmtSize(m.size)} · ${fmtDate(m.date)} · ${kindLabel}${status ? ` · <span style="color:${statusColor}">${esc(status)}</span>` : ""}</div>
+          </div>
+          <div class="actions" style="flex:none;justify-content:flex-end">
+            ${m.ocr ? `<button class="btn tiny" data-act="material-view" data-id="${m.id}">查看文字</button>` : ""}
+            <button class="btn tiny" data-act="material-paste" data-id="${m.id}">粘贴文字</button>
+            <button class="btn tiny" data-act="material-delete" data-id="${m.id}">删除</button>
+          </div>
+        </div>
+      </div>`;
+    }).join("");
+  }
+  const stats = $("#dictStats");
+  if (stats) stats.textContent = state.dicts.length ? "共 " + state.dicts.length + " 个词库" : "";
+  const dl = $("#dictList");
+  if (dl) {
+    dl.innerHTML = state.dicts.length ? state.dicts.map((d) => {
+      const words = Array.isArray(d.words) ? d.words : [];
+      return `
+      <details class="dict-item" open>
+        <summary><b>${esc(d.name)}</b> <span class="mini">· ${words.length} 个词条</span></summary>
+        <div class="chips">
+          ${words.length ? words.slice(0, 60).map((w) => `<span class="chip" title="${escAttr(w.meaning || "")}">${esc(w.word)}</span>`).join("") : '<span class="mini">暂无词条，可从课件里点单词加入。</span>'}
+          ${words.length > 60 ? `<span class="mini">…还有 ${words.length - 60} 个词条</span>` : ""}
+        </div>
+        <div class="actions" style="margin-top:8px"><button class="btn tiny" data-act="dict-delete" data-id="${d.id}">删除词库</button></div>
+      </details>`;
+    }).join("") : '<div class="empty" style="padding:14px">还没有自定义词库。点击课件里的单词，可“加入词库”。</div>';
+  }
+}
+function normalizeDictWord(raw) {
+  if (typeof raw === "string") return { word: raw.trim(), meaning: "" };
+  return {
+    word: String((raw && raw.word) || "").trim(),
+    meaning: String((raw && raw.meaning) || "").trim()
+  };
+}
+function mergeDictWords(target, incoming) {
+  if (!Array.isArray(target.words)) target.words = [];
+  const map = new Map();
+  target.words.forEach((raw) => {
+    const w = normalizeDictWord(raw);
+    if (!w.word) return;
+    const key = w.word.toLowerCase();
+    const hit = map.get(key);
+    if (hit) { if (!hit.meaning && w.meaning) hit.meaning = w.meaning; }
+    else map.set(key, w);
+  });
+  let added = 0, updated = 0;
+  (incoming || []).forEach((raw) => {
+    const w = normalizeDictWord(raw);
+    if (!w.word) return;
+    const key = w.word.toLowerCase();
+    const hit = map.get(key);
+    if (hit) {
+      if (w.meaning && w.meaning !== hit.meaning) { hit.meaning = w.meaning; updated++; }
+    } else {
+      map.set(key, w);
+      added++;
+    }
+  });
+  target.words = Array.from(map.values());
+  return { added, updated };
+}
+function importDict() {
+  const name = ($("#dictName").value || "").trim() || "未命名词库";
+  const words = ($("#dictWords").value || "").split(/\r?\n/).map((x) => x.trim()).filter(Boolean).map((line) => {
+    const parts = line.split(/[,，\t]/);
+    return { word: (parts[0] || "").trim(), meaning: parts.slice(1).join(" ").trim() };
+  }).filter((x) => x.word);
+  if (!words.length) { toast("请先输入词条，每行一个", "warn"); return; }
+  let dict = state.dicts.find((d) => String(d.name || "").trim().toLowerCase() === name.toLowerCase());
+  let merged = false;
+  if (dict) {
+    merged = true;
+  } else {
+    dict = { id: uid(), name, words: [], createdAt: nowISO() };
+    state.dicts.unshift(dict);
+  }
+  const result = mergeDictWords(dict, words);
+  saveStateNow();
+  renderMaterials();
+  $("#dictWords").value = "";
+  if (merged) {
+    toast("已合并到已有词库「" + dict.name + "」：新增 " + result.added + " 个，更新 " + result.updated + " 个", "ok", 5000);
+  } else {
+    toast("已导入 " + result.added + " 个词条到「" + dict.name + "」", "ok", 4000);
+  }
+}
+
+/* ---------------- 复盘 / 总结 ---------------- */
+function tokenizeFrequency(text) {
+  const words = (String(text || "").toLowerCase().match(/[a-z][a-z'\-]{2,}/g) || [])
+    .map((w) => w.replace(/^['’-]+|['’\-]+$/g, ""));
+  const freq = new Map();
+  words.forEach((w) => {
+    if (!w || STOPWORDS.has(w) || w.length < 4) return;
+    freq.set(w, (freq.get(w) || 0) + 1);
+  });
+  return Array.from(freq.entries()).sort((a, b) => b[1] - a[1] || b[0].length - a[0].length);
+}
+function ruleSummary(s) {
+  const lines = s.lines || [];
+  const freq = tokenizeFrequency(lines.map((l) => l.original).join(" "));
+  const keywords = freq.slice(0, 8).map((x) => x[0]);
+  const toPoint = (l) => ({ text: l.original, translation: l.translation || "", t: l.t });
+  const scoreLine = (l) => keywords.reduce((n, k) => n + (l.original.toLowerCase().includes(k) ? 1 : 0), 0);
+  const homeworkLines = lines.filter((l) => /\b(assignment|homework|due|deadline|next week|compare|read|write|prepare|submit)\b/i.test(l.original)).slice(0, 5);
+  const cultureLines = lines.filter((l) => /\b(culture|cultural|metaphor|history|society|tradition|custom|literature)\b/i.test(l.original)).slice(0, 5);
+  const grammarLines = lines.filter((l) => /\b(means|refers to|phrase|grammar|tense|pronounce|word|context|sentence)\b/i.test(l.original)).slice(0, 5);
+  const used = new Set([...homeworkLines, ...cultureLines, ...grammarLines]);
+  let coreLines = lines.filter((l) => !used.has(l)).sort((a, b) => scoreLine(b) - scoreLine(a)).slice(0, 4);
+  if (!coreLines.length) coreLines = lines.slice().sort((a, b) => scoreLine(b) - scoreLine(a)).slice(0, 3);
+  const core = coreLines.map(toPoint);
+  const homework = homeworkLines.map(toPoint);
+  const culture = cultureLines.map(toPoint);
+  const grammar = grammarLines.map(toPoint);
+  const outline = [
+    { title: "核心概念与讲解", points: core },
+    { title: "重点表达与语法", points: grammar },
+    { title: "文化拓展", points: culture },
+    { title: "作业与安排", points: homework }
+  ].filter((x) => x.points.length);
+  const overview = `本节课共 ${lines.length} 句，围绕${keywords.slice(0, 4).join("、") || "课堂主题"}展开。` +
+    (homework.length ? " 文末包含课后作业与安排，建议优先处理。" : "");
+  return {
+    engine: "rule",
+    overview,
+    keywords,
+    outline,
+    grammar: grammar.map((p) => p.text),
+    culture: culture.map((p) => p.text),
+    homework: homework.map((p) => p.text),
+    generatedAt: nowISO()
+  };
+}
+async function llmSummary(s) {
+  const transcript = s.lines.map((l) => `[${l.t !== null ? fmtClock(l.t) : "--:--"}] ${l.speaker}: ${l.original}`).join("\n").slice(0, 9000);
+  const prompt = `你是外语课堂学习助手。请根据下面的课堂转写，输出严格的 JSON（不要 Markdown 代码块），字段如下：
+{"overview":"2-3句中文概述","outline":[{"title":"小标题","points":["中文要点，保留外文关键词"]}],"grammar":["语法/表达要点"],"culture":["文化拓展"],"homework":["作业与安排"],"keywords":["外文关键词"]}
+要求：只依据转写内容，不要编造；outline 2-5 个板块；全部用中文解释。
+课堂转写：
+${transcript}`;
+  const content = await llmChat([
+    { role: "system", content: "你只输出可解析的 JSON，不要输出其他文字。" },
+    { role: "user", content: prompt }
+  ]);
+  const data = parseLooseJSON(content);
+  if (!data) throw new Error("AI 返回的内容无法解析");
+  data.engine = "llm";
+  data.generatedAt = nowISO();
+  if (!Array.isArray(data.outline)) data.outline = [];
+  data.outline = data.outline.map((sec) => ({
+    title: sec.title || "课堂内容",
+    points: (Array.isArray(sec.points) ? sec.points : []).map((p) => typeof p === "string" ? { text: p, translation: "", t: null } : p)
+  }));
+  data.keywords = Array.isArray(data.keywords) ? data.keywords : [];
+  data.overview = data.overview || "";
+  return data;
+}
+function parseLooseJSON(text) {
+  const raw = String(text || "").trim().replace(/^```(?:json)?/i, "").replace(/```$/, "").trim();
+  try { return JSON.parse(raw); } catch (e) {}
+  const start = raw.indexOf("{"), end = raw.lastIndexOf("}");
+  if (start >= 0 && end > start) {
+    try { return JSON.parse(raw.slice(start, end + 1)); } catch (e) {}
+  }
+  return null;
+}
+function llmConfigured() {
+  // 页面不再保存/使用任何 AI Key；AI 只允许走后端。
+  return false;
+}
+function llmAvailable() {
+  return state.settings.llmMode !== "off" && !!(service.connected && service.llm);
+}
+function llmEndpoint(cfg) {
+  const conf = cfg || state.settings;
+  let base = String(conf.llmBase || "").trim().replace(/\/+$/, "");
+  if (/\/chat\/completions$/i.test(base)) return base;
+  return base + "/chat/completions";
+}
+async function directChat(messages, cfg, timeout = 45000) {
+  const conf = cfg || state.settings;
+  let res;
+  try {
+    res = await fetchWithTimeout(llmEndpoint(conf), {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + conf.llmKey
+      },
+      body: JSON.stringify({ model: conf.llmModel, messages, temperature: 0.3, stream: false })
+    }, timeout);
+  } catch (e) {
+    if (e && e.name === "AbortError") throw new Error("AI 接口请求超时，请检查网络或接口地址");
+    throw new Error("无法连接 AI 接口（可能是 CORS 跨域拦截或网络不通）");
+  }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error((data.error && data.error.message) || ("HTTP " + res.status));
+  const content = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+  if (!content) throw new Error("AI 返回为空");
+  return content;
+}
+async function llmChat(messages) {
+  if (state.settings.llmMode === "off") throw new Error("已在设置中关闭 AI 服务");
+  if (service.connected && service.llm) {
+    const data = await postJSON("/api/chat", { messages }, 120000);
+    if (!data.content) throw new Error("AI 返回为空");
+    return data.content;
+  }
+  throw new Error("未连接后端 AI 服务，请双击“启动.bat”");
+}
+function renderSummary(s) {
+  const box = $("#summaryContent");
+  if (!box) return;
+  if (!s) { box.innerHTML = '<div class="empty">还没有已归档的课程。</div>'; return; }
+  if (!s.summary || !s.summary.data) {
+    box.innerHTML = '<div class="empty">点击右上角“生成课堂总结”，整理本节课的知识点、例句、文化拓展与作业。</div>';
+    return;
+  }
+  const d = s.summary.data;
+  const pointHTML = (p) => {
+    const text = typeof p === "string" ? p : (p.text || "");
+    const tr = typeof p === "object" && p.translation ? `<div class="mini">${esc(p.translation)}</div>` : "";
+    return `<li>${esc(text)}${tr}</li>`;
+  };
+  box.innerHTML = `
+    <div class="row between"><span class="pill ${s.summary.engine === "llm" ? "green" : ""}">${s.summary.engine === "llm" ? "AI 生成" : "规则生成"}</span><span class="mini">${fmtDate(s.summary.at)}</span></div>
+    <div class="summary-overview">${esc(d.overview || "暂无概述")}</div>
+    ${d.keywords && d.keywords.length ? `<div class="chips">${d.keywords.map((k) => `<span class="chip">${esc(k)}</span>`).join("")}</div>` : ""}
+    ${(d.outline || []).map((sec) => `<div class="section"><h4>${esc(sec.title)}</h4><ul>${(sec.points || []).map(pointHTML).join("")}</ul></div>`).join("")}
+  `;
+}
+async function generateSummary() {
+  const s = reviewSession();
+  if (!s) { toast("还没有已结束的课程", "warn"); return; }
+  if (!s.lines.length) { toast("当前课程没有文稿，先录音或添加内容", "warn"); return; }
+  const btn = $('[data-act="generate-summary"]');
+  if (btn) btn.disabled = true;
+  $("#summaryContent").innerHTML = '<div class="empty">正在生成总结…</div>';
+  try {
+    let data = null, engine = "rule";
+    if (llmAvailable()) {
+      try { data = await llmSummary(s); engine = "llm"; }
+      catch (e) { toast("AI 总结失败，已改用规则模板：" + e.message, "warn", 6000); }
+    }
+    if (!data) data = ruleSummary(s);
+    s.summary = { engine, data, at: nowISO() };
+    saveStateNow();
+    renderReview();
+    toast("课堂总结已生成", "ok");
+  } catch (e) {
+    toast("生成总结失败：" + e.message, "error", 6000);
+    renderReview();
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+function buildQuiz(s) {
+  const items = [];
+  const pool = (s.lines || []).filter((l) => l.original.split(/\s+/).length >= 4).slice(0, 4);
+  pool.forEach((l) => {
+    const words = (l.original.match(/[A-Za-z][A-Za-z'\-]{3,}/g) || []).sort((a, b) => b.length - a.length);
+    const target = words.find((w) => !STOPWORDS.has(w.toLowerCase()));
+    if (!target) return;
+    const re = new RegExp("\\b" + target.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i");
+    items.push({ type: "fill", q: l.original.replace(re, "______"), answer: target, hint: l.translation || "" });
+  });
+  items.push({ type: "short", q: "用 2-3 句话概括本节课的核心内容。", answer: (s.summary && s.summary.data && s.summary.data.overview) || s.lines.slice(0, 2).map((l) => l.translation || l.original).join(" ") });
+  return { items, at: nowISO() };
+}
+function renderQuiz(s) {
+  const box = $("#quizContent");
+  if (!box) return;
+  if (!s) { box.innerHTML = '<div class="empty">还没有课程。</div>'; return; }
+  if (!s.quiz) { box.innerHTML = '<div class="empty" style="padding:16px">点击“生成自测题”，根据文稿自动出填空题与简答题。</div>'; return; }
+  box.innerHTML = s.quiz.items.map((it, i) => `
+    <div class="quiz-item">
+      <div><b>${i + 1}.</b> ${esc(it.q)}</div>
+      ${it.type === "fill"
+        ? `<input class="quiz-input" data-qi="${i}" placeholder="填入缺失的单词">`
+        : `<textarea rows="2" data-qi="${i}" placeholder="写下你的回答"></textarea>`}
+      <details><summary>查看参考答案</summary><div style="margin-top:6px"><b>${esc(it.answer)}</b>${it.hint ? `<div class="mini">${esc(it.hint)}</div>` : ""}</div></details>
+    </div>`).join("") + `<div class="actions mt"><button class="btn sm" data-act="check-quiz">检查填空</button><button class="btn secondary sm" data-act="generate-quiz">重新出题</button></div>`;
+}
+function generateQuiz() {
+  const s = reviewSession();
+  if (!s || !s.lines.length) { toast("当前课程没有文稿", "warn"); return; }
+  s.quiz = buildQuiz(s);
+  saveStateNow();
+  renderQuiz(s);
+  toast("自测题已生成", "ok");
+}
+function checkQuiz() {
+  const s = reviewSession();
+  if (!s || !s.quiz) return;
+  let total = 0, right = 0;
+  $$(".quiz-input").forEach((input) => {
+    const i = Number(input.dataset.qi);
+    const item = s.quiz.items[i];
+    if (!item || item.type !== "fill") return;
+    total++;
+    const ok = input.value.trim().toLowerCase() === item.answer.toLowerCase();
+    input.classList.toggle("ok", ok);
+    input.classList.toggle("bad", !ok);
+    if (ok) right++;
+  });
+  toast(total ? `填空正确 ${right} / ${total}` : "没有填空题", right === total && total ? "ok" : "warn");
+}
+function renderQA(s) {
+  const box = $("#qaLog");
+  if (!box) return;
+  if (!s || !s.qa || !s.qa.length) {
+    box.innerHTML = '<div class="mini" style="padding:8px">可以问：老师强调了什么？作业是什么？某个词在文中的意思？</div>';
+    return;
+  }
+  box.innerHTML = s.qa.map((m) => `<div class="qa ${m.role === "user" ? "user" : "ai"}">${esc(m.text)}</div>`).join("");
+  box.scrollTop = box.scrollHeight;
+}
+function ruleAnswer(s, question) {
+  const q = question.toLowerCase();
+  const terms = q.split(/[\s，。？！?、,.;：:]+/).filter((x) => x.length >= 2);
+  const scored = s.lines.map((l) => {
+    const hay = (l.original + " " + l.translation).toLowerCase();
+    return { l, score: terms.reduce((n, t) => n + (hay.includes(t) ? 1 : 0), 0) };
+  }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 3);
+  if (!scored.length) return "没有在文稿中找到直接相关的内容。可以换一个关键词，或连接 AI 服务后再提问。";
+  return "根据课堂文稿，找到以下相关片段：\n\n" + scored.map((x) => `· [${x.l.t !== null ? fmtClock(x.l.t) : "--:--"}] ${x.l.original}\n  ${x.l.translation || ""}`).join("\n\n");
+}
+async function askQA() {
+  const s = reviewSession();
+  if (!s) { toast("还没有可复盘的课程", "warn"); return; }
+  const q = ($("#qaInput").value || "").trim();
+  if (!q) return;
+  $("#qaInput").value = "";
+  s.qa = s.qa || [];
+  s.qa.push({ role: "user", text: q });
+  const thinking = { role: "assistant", text: "思考中…" };
+  s.qa.push(thinking);
+  renderQA(s);
+  try {
+    if (llmAvailable()) {
+      const ctx = s.lines.map((l) => `[${l.t !== null ? fmtClock(l.t) : "--:--"}] ${l.speaker}: ${l.original}`).join("\n").slice(0, 9000);
+      const answer = await llmChat([
+        { role: "system", content: "你是外语课堂助教。只依据给出的课堂转写回答，用简洁中文；不确定时明确说文稿没有提到。" },
+        { role: "user", content: "课堂转写：\n" + ctx + "\n\n问题：" + q }
+      ]);
+      thinking.text = answer;
+    } else {
+      thinking.text = ruleAnswer(s, q);
+    }
+  } catch (e) {
+    thinking.text = "AI 服务暂不可用：" + e.message + "。可改用关键词检索，或稍后再试。";
+  }
+  s.qa = s.qa.slice(-20);
+  saveStateNow();
+  renderQA(s);
+}
+function renderReview() {
+  const sel = $("#reviewSession");
+  if (!sel) return;
+  const list = doneSessions();
+  sel.innerHTML = list.length
+    ? list.map((s) => `<option value="${s.id}">${esc(s.name)} · ${fmtDate(s.endedAt || s.createdAt)}</option>`).join("")
+    : '<option value="">暂无已归档课程</option>';
+  const s = reviewSession();
+  if (s) sel.value = s.id;
+  renderSummary(s);
+  const words = s ? state.words.filter((w) => w.sessionId === s.id) : [];
+  $("#reviewWords").innerHTML = words.length
+    ? words.map((w) => `<div class="listitem"><div class="row between"><b>${esc(w.word)}</b><span class="mini">${esc(w.phonetic || "")}</span></div><div class="meaning">${esc(w.meaning || "暂无释义")}</div><div class="mini">${esc(w.example || "")}</div></div>`).join("")
+    : '<div class="empty" style="padding:16px">本节课还没有标记生词。在课堂文稿中点击单词即可添加。</div>';
+  renderQuiz(s);
+  renderQA(s);
+}
+
+/* ---------------- 听力 / 口语 ---------------- */
+function renderPractice() {
+  const sel = $("#practiceSession");
+  if (!sel) return;
+  const list = doneSessions().filter((s) => s.lines.length);
+  sel.innerHTML = list.length ? list.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join("") : '<option value="">暂无课程</option>';
+  const s = practiceSession();
+  if (s) sel.value = s.id;
+  const lines = s ? s.lines : [];
+  const box = $("#listenList");
+  box.innerHTML = lines.length ? lines.map((l, i) => `
+    <div class="listitem">
+      <div class="row between"><b>${i + 1}. ${esc(l.speaker)}</b><span class="mini">${l.t !== null ? fmtClock(l.t) : ""}</span></div>
+      <div style="margin-top:3px">${esc(l.original)}</div>
+      ${l.translation ? `<div class="mini">${esc(l.translation)}</div>` : ""}
+      <div class="actions" style="margin-top:6px">
+        <button class="btn tiny" data-act="play-line" data-id="${l.id}">▶ 播放本句</button>
+        <button class="btn tiny" data-act="loop-line" data-id="${l.id}" data-times="2">⟳ 循环两遍</button>
+        <button class="btn tiny" data-act="play-line" data-id="${l.id}" data-slow="1">🐢 慢速</button>
+      </div>
+    </div>`).join("") : '<div class="empty">当前课程没有文稿。</div>';
+  const sel2 = $("#practiceSentence");
+  const prev = sel2.value;
+  sel2.innerHTML = lines.map((l, i) => `<option value="${i}">${i + 1}. ${esc(l.original.slice(0, 80))}</option>`).join("");
+  if (prev && Number(prev) < lines.length) sel2.value = prev;
+}
+
+/* ---------------- 归档 ---------------- */
+function renderArchive() {
+  const box = $("#archiveList");
+  if (!box) return;
+  const filter = $("#archiveFilter").value;
+  const q = ($("#archiveSearch").value || "").toLowerCase().trim();
+  const types = Array.from(new Set(state.sessions.filter((s) => s.status === "done").map((s) => s.type)));
+  const filterEl = $("#archiveFilter");
+  const current = filter;
+  filterEl.innerHTML = '<option value="all">全部类型</option>' + types.map((t) => `<option value="${escAttr(t)}">${esc(t)}</option>`).join("");
+  filterEl.value = types.includes(current) ? current : "all";
+  let list = doneSessions();
+  if (filterEl.value !== "all") list = list.filter((s) => s.type === filterEl.value);
+  if (q) list = list.filter((s) => (s.name + " " + s.lines.map((l) => l.original + " " + l.translation).join(" ")).toLowerCase().includes(q));
+  $("#archiveCount").textContent = list.length + " 门课程";
+  if (!list.length) { box.innerHTML = '<div class="empty">没有匹配的课程。结束一节课后会自动归档。</div>'; return; }
+  box.innerHTML = `
+    <table>
+      <thead><tr><th>课程</th><th>类型</th><th>时间</th><th>时长</th><th>句数</th><th>操作</th></tr></thead>
+      <tbody>${list.map((s) => `
+        <tr>
+          <td><b>${esc(s.name)}</b><div class="mini">${esc(s.language)} · ${s.audio ? "含录音" : "无录音"}</div></td>
+          <td>${esc(s.type)}</td>
+          <td>${fmtDate(s.endedAt || s.createdAt)}</td>
+          <td>${fmtDuration(s.duration)}</td>
+          <td>${s.lines.length}</td>
+          <td><div class="actions">
+            <button class="btn tiny" data-act="open-session" data-id="${s.id}">打开复盘</button>
+            <button class="btn tiny" data-act="export-session" data-id="${s.id}">导出</button>
+            <button class="btn tiny" data-act="delete-session" data-id="${s.id}">删除</button>
+          </div></td>
+        </tr>`).join("")}</tbody>
+    </table>`;
+}
+function openSession(id) {
+  const s = state.sessions.find((x) => x.id === id);
+  if (!s) return;
+  state.currentId = s.id;
+  state.reviewId = s.id;
+  state.practiceId = s.id;
+  saveStateNow();
+  syncFormFromSession();
+  go("review");
+  renderReview();
+}
+function deleteSession(id) {
+  const s = state.sessions.find((x) => x.id === id);
+  if (!s) return;
+  if (!confirm("确定删除课程“" + s.name + "”吗？文稿与录音都会删除，生词会保留。")) return;
+  state.sessions = state.sessions.filter((x) => x.id !== id);
+  state.words.forEach((w) => { if (w.sessionId === id) w.sessionId = null; });
+  if (state.currentId === id) state.currentId = null;
+  if (state.reviewId === id) state.reviewId = null;
+  if (state.practiceId === id) state.practiceId = null;
+  idbDelete(id);
+  audioCache.delete(id);
+  saveStateNow();
+  renderAll();
+  toast("课程已删除", "ok");
+}
+function sessionMarkdown(s) {
+  const words = state.words.filter((w) => w.sessionId === s.id);
+  let md = `# ${s.name}\n\n- 类型：${s.type}\n- 语言：${s.language}\n- 时间：${fmtDate(s.endedAt || s.createdAt)}\n- 时长：${fmtDuration(s.duration)}\n\n## 课堂文稿\n\n`;
+  s.lines.forEach((l) => {
+    md += `**${l.speaker}** ${l.t !== null ? "`" + fmtClock(l.t) + "`" : ""}\n\n${l.original}\n\n${l.translation || ""}\n\n`;
+  });
+  if (words.length) {
+    md += "## 生词\n\n";
+    words.forEach((w) => { md += `- **${w.word}** ${w.phonetic || ""} ${w.pos || ""}：${w.meaning || ""}\n`; });
+  }
+  if (s.summary && s.summary.data) {
+    md += "\n## 课堂总结\n\n" + (s.summary.data.overview || "") + "\n\n";
+    (s.summary.data.outline || []).forEach((sec) => {
+      md += `### ${sec.title}\n\n`;
+      (sec.points || []).forEach((p) => { md += `- ${typeof p === "string" ? p : p.text}\n`; });
+      md += "\n";
+    });
+  }
+  return md;
+}
+function toSRT(lines) {
+  const fmt = (sec) => {
+    sec = Math.max(0, sec);
+    const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+    const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+    const s = String(Math.floor(sec % 60)).padStart(2, "0");
+    const ms = String(Math.round((sec % 1) * 1000)).padStart(3, "0");
+    return `${h}:${m}:${s},${ms}`;
+  };
+  return lines.map((l, i) => {
+    const start = l.t !== null ? l.t : i * 6;
+    const end = (lines[i + 1] && lines[i + 1].t !== null) ? lines[i + 1].t : start + 5;
+    return `${i + 1}\n${fmt(start)} --> ${fmt(end)}\n${l.original}\n${l.translation || ""}\n`;
+  }).join("\n");
+}
+function exportWords() {
+  if (!state.words.length) { toast("生词本还是空的", "warn"); return; }
+  const cell = (v) => '"' + String(v || "").replace(/"/g, '""') + '"';
+  const header = ["单词", "释义", "音标", "词性", "例句", "来源课程"].map(cell).join(",");
+  const rows = state.words.map((w) => {
+    const session = state.sessions.find((s) => s.id === w.sessionId);
+    return [w.word, w.meaning, w.phonetic, w.pos, w.example, session ? session.name : ""].map(cell).join(",");
+  });
+  download("\ufeff" + header + "\n" + rows.join("\n"), "智在记录_生词本.csv", "text/csv;charset=utf-8");
+  toast("已导出生词 CSV", "ok");
+}
+function exportTranscript(mode) {
+  const cur = currentSession();
+  const s = (cur && cur.lines.length) ? cur : reviewSession();
+  if (!s || !s.lines.length) { toast("没有可导出的文稿", "warn"); return; }
+  let content = "";
+  if (mode === "original") content = s.lines.map((l) => l.original).join("\n");
+  else if (mode === "translation") content = s.lines.map((l) => l.translation || "").join("\n");
+  else content = s.lines.map((l) => (l.t !== null ? `[${fmtClock(l.t)}] ` : "") + l.speaker + "\n" + l.original + "\n" + (l.translation || "")).join("\n\n");
+  download(content, safeName(s.name) + "_" + mode + ".txt", "text/plain;charset=utf-8");
+}
+function openExportSession(id) {
+  const s = state.sessions.find((x) => x.id === id) || reviewSession();
+  if (!s) { toast("没有可导出的课程", "warn"); return; }
+  openModal(`
+    <h3>导出《${esc(s.name)}》</h3>
+    <p class="mini">选择导出格式。Markdown 适合整理进学习文档，SRT 可用于字幕。</p>
+    <div class="actions">
+      <button class="btn" data-act="export-session-run" data-id="${s.id}" data-mode="md">Markdown</button>
+      <button class="btn secondary" data-act="export-session-run" data-id="${s.id}" data-mode="txt">双语 TXT</button>
+      <button class="btn secondary" data-act="export-session-run" data-id="${s.id}" data-mode="original">纯外文</button>
+      <button class="btn secondary" data-act="export-session-run" data-id="${s.id}" data-mode="translation">纯中文</button>
+      <button class="btn secondary" data-act="export-session-run" data-id="${s.id}" data-mode="srt">SRT 字幕</button>
+      <button class="btn secondary" data-act="close-modal">取消</button>
+    </div>`);
+}
+function exportSessionRun(id, mode) {
+  const s = state.sessions.find((x) => x.id === id);
+  if (!s) return;
+  if (mode === "md") download(sessionMarkdown(s), safeName(s.name) + ".md", "text/markdown;charset=utf-8");
+  else if (mode === "srt") download(toSRT(s.lines), safeName(s.name) + ".srt", "text/plain;charset=utf-8");
+  else if (mode === "txt") download(s.lines.map((l) => l.original + "\n" + (l.translation || "")).join("\n\n"), safeName(s.name) + "_双语.txt", "text/plain;charset=utf-8");
+  else if (mode === "original") download(s.lines.map((l) => l.original).join("\n"), safeName(s.name) + "_外文.txt", "text/plain;charset=utf-8");
+  else download(s.lines.map((l) => l.translation || "").join("\n"), safeName(s.name) + "_中文.txt", "text/plain;charset=utf-8");
+  closeModal();
+  toast("已导出", "ok");
+}
+
+/* ---------------- 备份 / 数据 ---------------- */
+function exportBackup() {
+  state.meta.lastBackup = nowISO();
+  saveStateNow();
+  download(JSON.stringify(state, null, 2), "智在记录_数据备份_" + new Date().toISOString().slice(0, 10) + ".json", "application/json;charset=utf-8");
+  renderSettingsPage();
+  renderDashboard();
+  toast("备份已下载（不含录音文件）", "ok");
+}
+async function importBackup(file) {
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const data = JSON.parse(text);
+    const incoming = data && data.sessions ? data : (data && data.state ? data.state : null);
+    if (!incoming || !Array.isArray(incoming.sessions)) throw new Error("不是有效的备份文件");
+    let addSessions = 0, addWords = 0, addDicts = 0, addMaterials = 0;
+    incoming.sessions.forEach((s) => {
+      if (!s || !s.id) return;
+      s.id = String(s.id);
+      if (state.sessions.some((x) => x.id === s.id)) return;
+      state.sessions.push(s); addSessions++;
+    });
+    (incoming.words || []).forEach((w) => {
+      if (!w || !w.word) return;
+      if (state.words.some((x) => x.word.toLowerCase() === String(w.word).toLowerCase())) return;
+      state.words.push(w); addWords++;
+    });
+    (incoming.dicts || []).forEach((d) => {
+      if (!d || !d.name) return;
+      if (state.dicts.some((x) => x.name === d.name)) return;
+      state.dicts.push(d); addDicts++;
+    });
+    (incoming.materials || []).forEach((m) => {
+      if (!m || !m.name) return;
+      if (state.materials.some((x) => x.name === m.name && x.size === m.size)) return;
+      state.materials.push(m); addMaterials++;
+    });
+    normalizeState();
+    saveStateNow();
+    renderAll();
+    toast(`导入完成：新增 ${addSessions} 门课程、${addWords} 个生词、${addDicts} 个词库、${addMaterials} 个课件`, "ok", 5000);
+  } catch (e) {
+    toast("导入失败：" + e.message, "error", 6000);
+  }
+}
+function clearAllData() {
+  if (!confirm("确定清空全部本地数据吗？课程、生词、词库都会删除，且不可恢复。")) return;
+  if (!confirm("再次确认：建议先导出备份。继续清空？")) return;
+  localStorage.removeItem(LS_KEY);
+  localStorage.removeItem(OLD_KEY);
+  try { indexedDB.deleteDatabase("zhizai-audio"); } catch (e) {}
+  location.reload();
+}
+
+/* ---------------- 设置 ---------------- */
+function loadCloudAsrFields() {
+  if (!$("#asrApiBase")) return;
+  $("#asrApiBase").value = state.settings.asrApiBase || "";
+  $("#asrModel").value = state.settings.asrModel || "";
+  $("#asrKey").value = state.settings.asrKey || "";
+  $("#asrProxy").value = state.settings.asrProxy || "";
+}
+function setCloudAsrEditing(on) {
+  cloudAsrEditing = !!on;
+  ["asrApiBase", "asrModel", "asrKey", "asrProxy"].forEach((id) => {
+    const el = $("#" + id);
+    if (!el) return;
+    el.readOnly = !cloudAsrEditing;
+    el.classList.toggle("readonly", !cloudAsrEditing);
+  });
+  const editBar = $("#cloudAsrEditActions");
+  const saveBar = $("#cloudAsrSaveActions");
+  if (editBar) editBar.hidden = cloudAsrEditing;
+  if (saveBar) saveBar.hidden = !cloudAsrEditing;
+  if (cloudAsrEditing) {
+    const el = $("#asrApiBase");
+    if (el) { el.focus(); if (el.select) el.select(); }
+  }
+}
+function saveCloudAsrSettings() {
+  const base = ($("#asrApiBase").value || "").trim();
+  const model = ($("#asrModel").value || "").trim();
+  const key = ($("#asrKey").value || "").trim();
+  const proxy = ($("#asrProxy").value || "").trim();
+  if (!base || !model) { toast("接口地址和模型名称不能为空", "warn"); return; }
+  if (!key && !proxy) { toast("API Key 和代理地址至少填写一个", "warn"); return; }
+  state.settings.asrApiBase = base;
+  state.settings.asrModel = model;
+  state.settings.asrKey = key;
+  state.settings.asrProxy = proxy;
+  state.meta.asrPreset = 1;
+  saveStateNow();
+  setCloudAsrEditing(false);
+  renderSettingsPage();
+  toast("云端转写配置已保存", "ok");
+}
+function loadLlmFields() {
+  if (!$("#llmBase")) return;
+  $("#llmBase").value = state.settings.llmBase || "";
+  $("#llmModel").value = state.settings.llmModel || "";
+  $("#llmKey").value = state.settings.llmKey || "";
+}
+function setLlmEditing(on) {
+  llmEditing = !!on;
+  ["llmBase", "llmModel", "llmKey"].forEach((id) => {
+    const el = $("#" + id);
+    if (!el) return;
+    el.readOnly = !llmEditing;
+    el.classList.toggle("readonly", !llmEditing);
+  });
+  const editBar = $("#llmEditActions");
+  const saveBar = $("#llmSaveActions");
+  if (editBar) editBar.hidden = llmEditing;
+  if (saveBar) saveBar.hidden = !llmEditing;
+  if (llmEditing) {
+    const el = $("#llmBase");
+    if (el) { el.focus(); if (el.select) el.select(); }
+  }
+}
+function saveLlmSettings() {
+  const base = ($("#llmBase").value || "").trim();
+  const model = ($("#llmModel").value || "").trim();
+  const key = ($("#llmKey").value || "").trim();
+  if (!base || !model || !key) { toast("接口地址、模型名称和 API Key 都不能为空", "warn"); return; }
+  state.settings.llmBase = base;
+  state.settings.llmModel = model;
+  state.settings.llmKey = key;
+  state.meta.aiPreset = 1;
+  saveStateNow();
+  setLlmEditing(false);
+  renderSettingsPage();
+  renderService();
+  toast("AI 接口已保存", "ok");
+}
+function loadSettingsUI() {
+  if (!$("#apiBase")) return;
+  $("#apiBase").value = state.settings.apiBase || "";
+  $("#asrMode").value = state.settings.asrMode;
+  $("#translateMode").value = state.settings.translateMode;
+  $("#autoTranslate").checked = !!state.settings.autoTranslate;
+  $("#ocrToggle").checked = !!state.settings.ocr;
+  $("#llmMode").value = state.settings.llmMode;
+  loadCloudAsrFields();
+  setCloudAsrEditing(false);
+  loadLlmFields();
+  setLlmEditing(false);
+  $("#ttsRateSetting").value = state.settings.ttsRate;
+  $("#ttsRate").value = state.settings.ttsRate;
+  $("#rateLabel").textContent = state.settings.ttsRate.toFixed(2) + "×";
+}
+
+/* ---------------- 模态框 ---------------- */
+function openModal(html, wide = false) {
+  const modal = $("#modal"), box = $("#modalBox");
+  box.className = "modalbox" + (wide ? " wide" : "");
+  box.innerHTML = html;
+  modal.classList.add("show");
+}
+function closeModal() {
+  const modal = $("#modal");
+  if (modal) modal.classList.remove("show");
+  const box = $("#modalBox");
+  if (box) box.innerHTML = "";
+}
+
+/* ---------------- 自测 ---------------- */
+async function runSelfTest() {
+  const snapshot = JSON.stringify(state);
+  const results = [];
+  let failed = 0;
+  const check = (name, ok, detail = "") => {
+    results.push((ok ? "PASS " : "FAIL ") + name + (detail ? " — " + detail : ""));
+    if (!ok) failed++;
+  };
+  window.addEventListener("error", (e) => { results.push("ERROR " + e.message); failed++; });
+  try {
+    check("state initialized", Array.isArray(state.sessions) && Array.isArray(state.words));
+    newSessionFromForm();
+    loadDemo();
+    await sleep(300);
+    const s = currentSession();
+    check("demo has 4 lines", s.lines.length === 4, "lines=" + s.lines.length);
+    check("demo translation", !!s.lines[0].translation);
+    const summary = ruleSummary(s);
+    check("rule summary outline", summary.outline.length >= 2, "sections=" + summary.outline.length);
+    s.summary = { engine: "rule", data: summary, at: nowISO() };
+    const quiz = buildQuiz(s);
+    check("quiz generated", quiz.items.length >= 3, "items=" + quiz.items.length);
+    addWordDirect("perceive", "感知；察觉", "/pəˈsiːv/", "v.", s.lines[0].original, s.id);
+    check("word added", state.words.some((w) => w.word === "perceive"));
+    ["dashboard", "classroom", "vocab", "materials", "review", "practice", "archive", "settings"].forEach((p) => {
+      try { go(p); check("render " + p, true); }
+      catch (e) { check("render " + p, false, e.message); }
+    });
+    const raw = localStorage.getItem(LS_KEY);
+    check("persisted", !!raw && raw.length > 100);
+  } catch (e) {
+    check("selftest exception", false, e.stack || e.message);
+  }
+  try { state = JSON.parse(snapshot); saveStateNow(); renderAll(); } catch (e) {}
+  document.title = failed ? "SELFTEST FAIL (" + failed + ")" : "SELFTEST PASS";
+  const pre = document.createElement("pre");
+  pre.id = "selftest";
+  pre.style.cssText = "position:fixed;left:0;bottom:0;z-index:9999;background:#fff;border:1px solid #ccc;font-size:11px;max-height:45vh;overflow:auto;margin:0;padding:8px;white-space:pre-wrap;max-width:100vw";
+  pre.textContent = document.title + "\n" + results.join("\n");
+  document.body.appendChild(pre);
+}
+
+/* ---------------- 事件 ---------------- */
+const actions = {
+  goto: (el) => go(el.dataset.page),
+  "go-back": () => goBack(),
+  "start-record": () => startRecording(),
+  "stop-record": () => stopRecording(),
+  demo: () => loadDemo(),
+  "add-manual": () => addManual(),
+  "import-audio": () => $("#audioImport").click(),
+  "export-transcript": (el) => exportTranscript(el.dataset.mode || "bilingual"),
+  retranscribe: () => retranscribeCurrent(),
+  "play-line": (el) => playLineById(el.dataset.id, 1, el.dataset.slow === "1"),
+  "loop-line": (el) => playLineById(el.dataset.id, Math.max(2, Number(el.dataset.times) || 2)),
+  "mark-line": (el) => openMarkModal(el.dataset.id),
+  "edit-line": (el) => openEditLine(el.dataset.id),
+  "del-line": (el) => deleteLine(el.dataset.id),
+  "retry-translate": (el) => { const l = findLine(el.dataset.id); if (l) translateLine(l); },
+  "retranslate-line": (el) => {
+    const l = findLine(el.dataset.id);
+    if (!l) return;
+    l.translation = "";
+    l.trState = "";
+    enqueueTranslate(l);
+    toast("正在重新翻译这一句…", "info");
+  },
+  "retranslate-all": () => retranslateAll(),
+  "pick-word": (el) => openWordModal(el.dataset.word, el.dataset.line),
+  "pick-custom": (el) => {
+    const word = ($("#customWord").value || "").trim();
+    if (!word) { toast("请输入单词", "warn"); return; }
+    openWordModal(word, el.dataset.line);
+  },
+  "save-word": (el) => saveWordFromModal(el.dataset.id, el.dataset.line),
+  "save-word-dict": (el) => saveWordToDict(el.dataset.line),
+  "edit-word": (el) => { const w = state.words.find((x) => x.id === el.dataset.id); if (w) openWordModal(w.word, null, w.id); },
+  "delete-word": (el) => deleteWordById(el.dataset.id),
+  "add-word": () => openWordModal("", null),
+  "speak-word": (el) => speakText(el.dataset.word, { rate: 0.95 }),
+  "export-words": () => exportWords(),
+  "start-review": () => openReview(),
+  "review-flip": () => { if (reviewState) { reviewState.flipped = true; renderReviewCard(); } },
+  "review-rate": (el) => rateReview(el.dataset.rate),
+  "dict-import": () => importDict(),
+  "dict-delete": (el) => { state.dicts = state.dicts.filter((d) => d.id !== el.dataset.id); saveStateNow(); renderMaterials(); },
+  "material-view": (el) => {
+    const m = state.materials.find((x) => x.id === el.dataset.id);
+    if (m) openModal(`<h3>${esc(m.name)}</h3><p class="mini">点击识别出的外文单词可查询释义并加入生词本。</p><div class="ocrtext">${m.ocr ? highlight(m.ocr) : "暂无 OCR 文字"}</div><div class="actions"><button class="btn secondary" data-act="close-modal">关闭</button></div>`, true);
+  },
+  "material-paste": (el) => openMaterialPaste(el.dataset.id),
+  "material-paste-save": (el) => saveMaterialPaste(el.dataset.id),
+  "material-delete": (el) => { state.materials = state.materials.filter((m) => m.id !== el.dataset.id); saveStateNow(); renderMaterials(); },
+  "generate-summary": () => generateSummary(),
+  "generate-quiz": () => generateQuiz(),
+  "check-quiz": () => checkQuiz(),
+  "ask-qa": () => askQA(),
+  speak: () => { const s = practiceSession(); const i = Number($("#practiceSentence").value) || 0; const l = s && s.lines[i]; if (l) playLineById(l.id, 1); },
+  "loop-sentence": () => { const s = practiceSession(); const i = Number($("#practiceSentence").value) || 0; const l = s && s.lines[i]; if (l) playLineById(l.id, 2); },
+  "pron-start": () => startPronunciation(),
+  "open-session": (el) => openSession(el.dataset.id),
+  "delete-session": (el) => deleteSession(el.dataset.id),
+  "export-session": (el) => openExportSession(el.dataset.id),
+  "export-session-run": (el) => exportSessionRun(el.dataset.id, el.dataset.mode),
+  backup: () => exportBackup(),
+  restore: () => $("#restoreFile").click(),
+  "clear-data": () => clearAllData(),
+  "test-service": () => checkService(false),
+  "edit-cloud-asr": () => setCloudAsrEditing(true),
+  "cancel-cloud-asr": () => {
+    loadCloudAsrFields();
+    setCloudAsrEditing(false);
+    toast("已还原为上次保存的云端转写配置", "info");
+  },
+  "save-cloud-asr": () => saveCloudAsrSettings(),
+  "test-cloud-asr": async () => {
+    const cfg = {
+      asrApiBase: ($("#asrApiBase").value || "").trim(),
+      asrModel: ($("#asrModel").value || "").trim(),
+      asrKey: ($("#asrKey").value || "").trim(),
+      asrProxy: ($("#asrProxy").value || "").trim()
+    };
+    if (!cloudAsrReady(cfg)) { toast("请先填写接口地址、模型和 API Key，或填写代理地址", "warn"); return; }
+    const btn = $('[data-act="test-cloud-asr"]');
+    if (btn) btn.disabled = true;
+    try {
+      await cloudTranscribe(makeSilenceWav(), "en", null, cfg);
+      toast("云端转写接口可用（静音测试通过）", "ok", 5000);
+    } catch (e) {
+      toast("云端转写测试失败：" + e.message, "error", 9000);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  },
+  "export-share": () => exportShareHtml(),
+  "edit-llm": () => setLlmEditing(true),
+  "cancel-llm": () => {
+    loadLlmFields();
+    setLlmEditing(false);
+    toast("已还原为上次保存的配置", "info");
+  },
+  "save-llm": () => saveLlmSettings(),
+  "test-llm": async () => {
+    const cfg = {
+      llmBase: ($("#llmBase").value || "").trim(),
+      llmModel: ($("#llmModel").value || "").trim(),
+      llmKey: ($("#llmKey").value || "").trim()
+    };
+    if (!cfg.llmBase || !cfg.llmModel || !cfg.llmKey) {
+      toast("请先填写接口地址、模型和 API Key", "warn");
+      return;
+    }
+    const btn = $('[data-act="test-llm"]');
+    if (btn) btn.disabled = true;
+    try {
+      const reply = await directChat([{ role: "user", content: "只回复两个字：正常" }], cfg, 20000);
+      toast("AI 接口可用：" + String(reply).slice(0, 40), "ok", 5000);
+    } catch (e) {
+      toast("AI 接口测试失败：" + e.message + "（可能是 CORS、地址或密钥问题）", "error", 9000);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  },
+  "close-modal": () => closeModal()
+};
+function openEditLine(id) {
+  const line = findLine(id);
+  if (!line) return;
+  openModal(`
+    <h3>编辑课堂文稿</h3>
+    <div class="field"><label>发言人</label><input id="elSpeaker" value="${escAttr(line.speaker)}"></div>
+    <div class="field"><label>外文原文</label><textarea id="elOriginal" rows="3">${esc(line.original)}</textarea></div>
+    <div class="field"><label>中文翻译</label><textarea id="elTranslation" rows="2">${esc(line.translation || "")}</textarea></div>
+    <div class="actions"><button class="btn" data-act="save-line" data-id="${line.id}">保存</button><button class="btn secondary" data-act="close-modal">取消</button></div>
+  `);
+}
+function retranslateAll() {
+  const s = currentSession();
+  if (!s || !s.lines.length) { toast("当前没有可翻译的文稿", "warn"); return; }
+  s.lines.forEach((l) => { l.translation = ""; l.trState = ""; });
+  saveStateNow();
+  renderTranscript();
+  s.lines.forEach((l) => enqueueTranslate(l));
+  toast("正在重新翻译全部 " + s.lines.length + " 句…", "ok");
+}
+function saveLine(id) {
+  const line = findLine(id);
+  if (!line) return;
+  const oldOriginal = line.original;
+  const oldTranslation = line.translation;
+  const newOriginal = ($("#elOriginal").value || "").trim() || line.original;
+  const newTranslation = ($("#elTranslation").value || "").trim();
+  const originalChanged = newOriginal !== oldOriginal;
+  line.speaker = ($("#elSpeaker").value || "").trim() || line.speaker;
+  line.original = newOriginal;
+  line.translation = newTranslation;
+  line.trState = newTranslation ? "done" : "";
+  let needTranslate = false;
+  if (originalChanged && (!newTranslation || newTranslation === oldTranslation)) {
+    line.translation = "";
+    line.trState = "";
+    needTranslate = true;
+  }
+  saveStateNow();
+  closeModal();
+  renderTranscript();
+  if (needTranslate && state.settings.autoTranslate) enqueueTranslate(line);
+  toast(needTranslate ? "原文已修改，正在重新翻译" : "已保存", "ok");
+}
+actions["save-line"] = (el) => saveLine(el.dataset.id);
+function deleteLine(id) {
+  const s = currentSession();
+  if (!s) return;
+  if (!confirm("删除这句课堂文稿？")) return;
+  s.lines = s.lines.filter((l) => l.id !== id);
+  saveStateNow();
+  renderTranscript();
+}
+function startPronunciation() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const s = practiceSession();
+  const idx = Number($("#practiceSentence").value) || 0;
+  const line = s && s.lines[idx];
+  if (!line) { toast("请先选择练习句子", "warn"); return; }
+  if (!SR) {
+    $("#pronResult").textContent = "当前浏览器不支持语音识别，无法给出匹配度。建议使用 Chrome / Edge，或改做逐句跟读。";
+    return;
+  }
+  if (location.protocol === "file:") {
+    $("#pronResult").textContent = "请通过 localhost 打开页面后再使用麦克风。";
+    return;
+  }
+  const box = $("#pronResult");
+  box.innerHTML = '<span class="dot"></span>请朗读：' + esc(line.original);
+  let r;
+  try { r = new SR(); } catch (e) { box.textContent = "无法启动识别：" + e.message; return; }
+  r.lang = s.language;
+  r.interimResults = false;
+  r.maxAlternatives = 1;
+  let done = false;
+  r.onresult = (e) => {
+    done = true;
+    const said = (e.results[0][0].transcript || "").trim();
+    const target = line.original;
+    const result = compareText(target, said);
+    box.innerHTML = `
+      <div class="row between"><span class="mini">识别结果</span><span class="score ${result.score >= 85 ? "good" : result.score >= 60 ? "mid" : "bad"}">${result.score}%</span></div>
+      <div class="diff">${result.html}</div>
+      <div class="mini" style="margin-top:8px">你说：${esc(said) || "（空）"}</div>
+      <div class="mini">文本匹配度仅供参考，不代表专业发音评分。</div>`;
+  };
+  r.onerror = (e) => {
+    if (e.error === "no-speech") box.textContent = "没有识别到语音，请靠近麦克风再试一次。";
+    else box.textContent = "识别失败：" + e.error + "。请检查麦克风权限。";
+  };
+  r.onend = () => { if (!done) box.textContent = "识别结束，但没有得到结果，请重试。"; };
+  try { r.start(); } catch (e) { box.textContent = "启动失败：" + e.message; return; }
+  setTimeout(() => { if (!done) { try { r.stop(); } catch (e) {} } }, 15000);
+}
+function compareText(target, said) {
+  const norm = (s) => String(s || "").toLowerCase().replace(/[^\p{L}\p{N}\s'’-]/gu, " ").split(/\s+/).filter(Boolean);
+  const A = norm(target), B = norm(said);
+  const dp = Array.from({ length: A.length + 1 }, () => new Array(B.length + 1).fill(0));
+  for (let i = 1; i <= A.length; i++) for (let j = 1; j <= B.length; j++) {
+    dp[i][j] = A[i - 1] === B[j - 1] ? dp[i - 1][j - 1] + 1 : Math.max(dp[i - 1][j], dp[i][j - 1]);
+  }
+  const lcs = dp[A.length][B.length];
+  const score = A.length && B.length ? Math.round((2 * lcs / (A.length + B.length)) * 100) : 0;
+  const ops = [];
+  let i = A.length, j = B.length;
+  while (i > 0 && j > 0) {
+    if (A[i - 1] === B[j - 1]) { ops.unshift({ t: "same", w: A[i - 1] }); i--; j--; }
+    else if (dp[i - 1][j] >= dp[i][j - 1]) { ops.unshift({ t: "miss", w: A[i - 1] }); i--; }
+    else { ops.unshift({ t: "extra", w: B[j - 1] }); j--; }
+  }
+  while (i > 0) { ops.unshift({ t: "miss", w: A[--i] }); }
+  while (j > 0) { ops.unshift({ t: "extra", w: B[--j] }); }
+  const html = ops.map((o) => o.t === "same" ? esc(o.w) : o.t === "miss" ? `<del>${esc(o.w)}</del>` : `<ins>${esc(o.w)}</ins>`).join(" ");
+  return { score, html };
+}
+
+/* ---------------- 绑定 / 初始化 ---------------- */
+function bindEvents() {
+  document.addEventListener("click", (e) => {
+    const wordEl = e.target.closest(".w");
+    if (wordEl) {
+      const lineEl = wordEl.closest(".line");
+      openWordModal(wordEl.dataset.word, lineEl ? lineEl.dataset.line : null);
+      return;
+    }
+    const nav = e.target.closest(".navbtn");
+    if (nav && nav.dataset.page) { go(nav.dataset.page); return; }
+    const el = e.target.closest("[data-act]");
+    if (!el) return;
+    const fn = actions[el.dataset.act];
+    if (fn) { e.preventDefault(); try { fn(el); } catch (err) { console.error(err); toast("操作失败：" + err.message, "error"); } }
+  });
+  document.addEventListener("click", (e) => {
+    if (e.target.id === "modal") closeModal();
+  });
+  document.addEventListener("change", (e) => {
+    if (e.target && e.target.id === "wmDict") {
+      const wrap = $("#wmDictNameWrap");
+      if (wrap) wrap.hidden = e.target.value !== "__new__";
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (llmEditing) { loadLlmFields(); setLlmEditing(false); }
+      if (cloudAsrEditing) { loadCloudAsrFields(); setCloudAsrEditing(false); }
+      closeModal();
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+      if (document.activeElement && document.activeElement.id === "manualText") addManual();
+    }
+  });
+  ["courseName", "courseType", "language", "targetLang"].forEach((id) => {
+    const el = $("#" + id);
+    if (el) el.addEventListener("change", () => { syncSessionFromForm(); if (id === "language") renderAsrHint(); renderTranscript(); });
+  });
+  const sessionSelect = $("#classroomSession");
+  if (sessionSelect) sessionSelect.addEventListener("change", (e) => {
+    if (rec.active) { toast("请先结束录音再切换课程", "warn"); renderClassroom(); return; }
+    const target = state.sessions.find((x) => x.id === e.target.value);
+    if (!target) return;
+    state.currentId = target.id;
+    state.reviewId = target.id;
+    state.practiceId = target.id;
+    saveStateNow();
+    syncFormFromSession();
+    renderAll();
+    toast("已切换到：" + target.name, "ok");
+  });
+  $("#vocabSearch").addEventListener("input", renderVocab);
+  $("#vocabFilter").addEventListener("change", renderVocab);
+  $("#archiveSearch").addEventListener("input", renderArchive);
+  $("#archiveFilter").addEventListener("change", renderArchive);
+  $("#reviewSession").addEventListener("change", (e) => {
+    state.reviewId = e.target.value;
+    state.currentId = state.reviewId;
+    saveStateNow();
+    syncFormFromSession();
+    renderReview();
+  });
+  $("#practiceSession").addEventListener("change", (e) => {
+    state.practiceId = e.target.value;
+    saveStateNow();
+    renderPractice();
+  });
+  $("#ttsRate").addEventListener("input", (e) => {
+    state.settings.ttsRate = Number(e.target.value);
+    $("#rateLabel").textContent = state.settings.ttsRate.toFixed(2) + "×";
+    $("#ttsRateSetting").value = state.settings.ttsRate;
+    saveState();
+  });
+  $("#ttsRateSetting").addEventListener("input", (e) => {
+    state.settings.ttsRate = Number(e.target.value);
+    $("#ttsRate").value = state.settings.ttsRate;
+    $("#rateLabel").textContent = state.settings.ttsRate.toFixed(2) + "×";
+    saveState();
+  });
+  $("#apiBase").addEventListener("change", () => {
+    state.settings.apiBase = $("#apiBase").value.trim();
+    saveStateNow();
+    checkService(true);
+    toast("服务地址已保存，正在检测…", "info");
+  });
+  $("#asrMode").addEventListener("change", (e) => { state.settings.asrMode = e.target.value; saveStateNow(); renderAsrHint(); });
+  $("#translateMode").addEventListener("change", (e) => { state.settings.translateMode = e.target.value; saveStateNow(); });
+  $("#autoTranslate").addEventListener("change", (e) => { state.settings.autoTranslate = e.target.checked; saveStateNow(); });
+  $("#ocrToggle").addEventListener("change", (e) => { state.settings.ocr = e.target.checked; saveStateNow(); });
+  $("#llmMode").addEventListener("change", (e) => { state.settings.llmMode = e.target.value; saveStateNow(); renderSettingsPage(); });
+  $("#materialFile").addEventListener("change", (e) => { handleMaterialFiles(e.target.files); e.target.value = ""; });
+  const drop = $("#dropzone");
+  if (drop) {
+    ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+    ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+    drop.addEventListener("drop", (e) => { if (e.dataTransfer && e.dataTransfer.files) handleMaterialFiles(e.dataTransfer.files); });
+  }
+  $("#audioImport").addEventListener("change", (e) => { const f = e.target.files[0]; e.target.value = ""; handleAudioImport(f); });
+  $("#restoreFile").addEventListener("change", (e) => { const f = e.target.files[0]; e.target.value = ""; importBackup(f); });
+  window.addEventListener("beforeunload", saveStateNow);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") saveStateNow(); });
+}
+function init() {
+  loadState();
+  applyPreset();
+  bindEvents();
+  syncFormFromSession();
+  loadSettingsUI();
+  renderAll();
+  checkService(true);
+  const params = new URLSearchParams(location.search);
+  const pageParam = params.get("page");
+  const initial = pageFromHash() || (pageParam && $("#page-" + pageParam) ? pageParam : "") || "dashboard";
+  go(initial, false);
+  try { history.replaceState({ zhizai: true, page: initial, navDepth: 0 }, "", "#" + initial); } catch (e) {}
+  if (params.has("demo")) {
+    setTimeout(() => {
+      loadDemo();
+      if (pageParam && $("#page-" + pageParam)) go(pageParam);
+    }, 200);
+  }
+  if (params.has("selftest")) setTimeout(runSelfTest, 400);
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
